@@ -7,16 +7,16 @@ Along with performance improvements, bug fixes, new features we have also change
 =====
 ###Integration related changes
 #####SDK Initialization
-SDK now needs to be initialized using  `[CitrusPaymentSDK initializeWithKeyStore: environment:]` before you can use any of its features, [please see it here](https://github.com/citruspay/open-ios#lets-start-programming-now)
+SDK now needs to be initialized using  `[CitrusPaymentSDK initializeWithKeyStore: environment:]` before you can use any of its features, [please see it here](https://github.com/citruspay/citruspay-ios-sdk#initializing-the-sdk)
 
 
 
 #####MerchantConstants.h
-Previous versions of the SDK used to rely on this constant file for all the merchant related configurations, like subscription keys, secret keys, base urls. now this is obsolete. V 3.1.X no longer relies on this. you will need to directly configure these keys at the time of SDK initialization.[please see it here](https://github.com/citruspay/open-ios#lets-start-programming-now)
+Previous versions of the SDK used to rely on this constant file for all the merchant related configurations, like subscription keys, secret keys, base urls. now this is obsolete. V 3.1.X no longer relies on this. you will need to directly configure these keys at the time of SDK initialization.[please see it here](https://github.com/citruspay/citruspay-ios-sdk#initializing-the-sdk)
 
 
 #####Sandbox OR Production
-In previous versions of the SDK you would need to configure the BASE_URL constant in the MerchantConstants.h to change the SDK's mode of operation, in V3.1.X this needs to be done at the time of SDK initialization. [please see it here](https://github.com/citruspay/open-ios#lets-start-programming-now)
+In previous versions of the SDK you would need to configure the BASE_URL constant in the MerchantConstants.h to change the SDK's mode of operation, in V3.1.X this needs to be done at the time of SDK initialization. [please see it here](https://github.com/citruspay/citruspay-ios-sdk#initializing-the-sdk)
 
 
 #####Layers initialization
@@ -29,10 +29,10 @@ If you have used earlier version of the SDK you already know that SDK functions 
 
 ====
 ###Features
-* [Update : Delete Card API](https://github.com/citruspay/open-ios/wiki/2.--Integrating-CTSProfileLayer#delete-saved-cards)
+* [Update : Delete Card API](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.--Integrating-CTSProfileLayer#delete-saved-cards)
 
-* [Update : Wallet Pay API](https://github.com/citruspay/open-ios/wiki/3.--Integrating-CTSPaymentLayer#paying-via-prepaid-accountcitrus-cash)
+* [Update : Wallet Pay API](https://github.com/citruspay/citruspay-ios-sdk/wiki/3.--Integrating-CTSPaymentLayer#paying-via-prepaid-accountcitrus-cash)
 
-* [Update : Check if anyone is logged in] (https://github.com/citruspay/open-ios/wiki/1.--Integrating-CTSAuthLayer#see-if-anyone-is-logged-in)
+* [Update : Check if anyone is logged in] (https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer#see-if-anyone-is-logged-in)
 
-* [New : Dynamic Pricing, Coupons, Surcharge APIs] (https://github.com/citruspay/open-ios/wiki/3.--Integrating-CTSPaymentLayer#dynamic-pricing-offer-coupons-surcharge)
+* [New : Dynamic Pricing, Coupons, Surcharge APIs] (https://github.com/citruspay/citruspay-ios-sdk/wiki/3.--Integrating-CTSPaymentLayer#dynamic-pricing-offer-coupons-surcharge)
