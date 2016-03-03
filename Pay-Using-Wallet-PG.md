@@ -96,7 +96,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~
 
-### Payment Using MVC(Merchant Virtual Currency) (If the MVC balance is sufficient)
+### Payment Using MVC (Merchant Virtual Currency) (If the MVC balance is sufficient)
 
 ~~~{.m}
 
@@ -162,6 +162,55 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardTokenizedPayment];
+
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
+                     callback:^(CTSBill *bill,
+                                NSError *error) {
+                         if (error) {
+                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                         }
+                         else {
+                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
+                                                                    withContact:contactInfo
+                                                                       withBill:bill
+                                                        andParentViewController:self
+                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                                  NSError *error) {
+                                                                  if (error) {
+                                                                      // Your code to handle error.
+                                                                      
+                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
+                                                                  }
+                                                                  else {
+                                                                      // Your code to handle success.
+                                                                      
+                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
+                                                                  }
+                                                                  
+                                                              }];
+                         }
+                         
+                     }];
+
+~~~
+
+### Payment Using Net-Banking
+
+~~~{.m}
+
+CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
+bankPayment.bank = @"put your bank name here";
+bankPayment.issuerCode = @"put your issuer code here";
+bankPayment.name = @"put your name here";
+bankPayment.amount = @"put your transaction amount here";
+
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:bankPayment];
 
 [CTSUtility requestBillAmount:@"put your total transaction amount here"
                       billURL:@"put your bill generator url here"
@@ -298,55 +347,6 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~
 
-### Payment Using Net-banking
-
-~~~{.m}
-
-CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
-bankPayment.bank = @"put your bank name here";
-bankPayment.issuerCode = @"put your issuer code here";
-bankPayment.name = @"put your name here";
-bankPayment.amount = @"put your transaction amount here";
-
-// Initialize the CTSWalletPaymentDetailUpdate Class & create object
-CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
-
-// Add payment option for this transaction amount.
-[paymentDetailUpdate addPaymentOptions:bankPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator url here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             [UIUtility toastMessageOnScreen:error.localizedDescription];
-                         }
-                         else {
-                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
-                                                                    withContact:contactInfo
-                                                                       withBill:bill
-                                                        andParentViewController:self
-                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
-                                                                                  NSError *error) {
-                                                                  if (error) {
-                                                                      // Your code to handle error.
-                                                                      
-                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
-                                                                  }
-                                                                  else {
-                                                                      // Your code to handle success.
-                                                                      
-                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
-                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
-                                                                  }
-                                                                  
-                                                              }];
-                         }
-                         
-                     }];
-
-~~~
-
 ----
 
 ## Split Payments
@@ -374,7 +374,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~
 
-##### Netbanking
+##### Net-Banking
 
 ~~~{.m}
 
@@ -478,7 +478,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~
 
-##### Netbanking
+##### Net-Banking
 
 ~~~{.m}
 CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
@@ -589,7 +589,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~
 
-##### Netbanking
+##### Net-Banking
 
 ~~~{.m}
 
