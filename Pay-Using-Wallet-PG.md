@@ -3,11 +3,9 @@
 #### Paying through Wallet will enable the user using any of the payment instrument like Prepaid and/or MVC and/or Cards and/or Net-banking.
 The user can choose to pay using just one or a combination of above payment modes.
 
-Following are the steps to implement wallet payments.
+* Get Wallet / Get Payment Info
 
 Use following code to get the saved payment instruments, a Saved payment instruments also will have a token which looks like this 5115669e6129247a1e7a3599ea58e947, this can be used for payment using this instruments. you won't need to collect the card / NB information except CVV from user again.
-
-* Get Wallet / Get Payment Info
 
 ~~~{.m}
 
@@ -47,9 +45,11 @@ The list includes all the saved payment instruments as well as Prepaid and MVC a
 
 You need to present user with the UI to decide to the user using which payment instrument the user wants to make the payment.
 
+Following are the steps to implement wallet payments.
+
 ### Initiate Payment
 
-### Payment Using Prepaid (If the prepaid balance is sufficient)
+### Payment Using Prepaid (If the Prepaid balance is sufficient)
 
 ~~~{.m}
 
@@ -145,7 +145,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 ~~~
 
 
-### Payment Using Saved payment instruments (A.K.A. Tokenized payments)
+### Payment Using Saved Payment Instruments (A.K.A. Tokenized payments)
 
 Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments) Obtain users saved cards / NB and use this method to pay using saved payment instruments, Citrus server returns a token in each of the saved accounts. You only need send this token and CVV (cvv is not saved along with the other card information only in case of card payment) for doing the payment, rest of the information will be fetched by the Citrus server from its database using this token.
 
@@ -352,9 +352,8 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 ## Split Payments
 Split Payments allow the users to pay partial amount using the wallet and remaining amount using other payment options such as Credit Card, Debit Card or Net-banking.
 
-Suppose: Total Transaction Amount is &#8377; 100.
-Prepaid Balance: &#8377; 50
-MVC Balance: &#8377; 50
+Suppose: Total Transaction Amount is &#8377; 100
+ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 ## Split Payments using MVC + Other Payment Option
 
@@ -390,7 +389,7 @@ bankPayment.amount = @"50";
 
 ~~~
 
-##### Or CreditCard
+##### Or Credit Card
 
 ~~~{.m}
 
@@ -407,7 +406,7 @@ creditCardPayment.amount = @"50";
 
 ~~~
 
-##### Or DebitCard
+##### Or Debit Card
 
 ~~~{.m}
 
@@ -493,7 +492,7 @@ bankPayment.amount = @"50";
 
 ~~~
 
-##### Or CreditCard
+##### Or Credit Card
 
 ~~~{.m}
 
@@ -510,7 +509,7 @@ creditCardPayment.amount = @"50";
 
 ~~~
 
-##### Or DebitCard
+##### Or Debit Card
 
 ~~~{.m}
 
@@ -605,7 +604,7 @@ bankPayment.amount = @"60";
 
 ~~~
 
-##### Or CreditCard
+##### Or Credit Card
 
 ~~~{.m}
 
@@ -622,7 +621,7 @@ creditCardPayment.amount = @"60";
 
 ~~~
 
-##### Or DebitCard
+##### Or Debit Card
 
 ~~~{.m}
 
