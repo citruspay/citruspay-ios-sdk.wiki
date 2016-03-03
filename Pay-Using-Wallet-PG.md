@@ -54,11 +54,14 @@ CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCa
 prepaidPayment.name = @"put your name here";
 prepaidPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:prepaidPayment]; 
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -99,11 +102,14 @@ mvcPayment.name = @"put your name here";
 mvcPayment.campaignCode = @"put your campaign code here";
 mvcPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:mvcPayment];
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -146,11 +152,14 @@ creditCardTokenizedPayment.name = @"put your name here";
 creditCardTokenizedPayment.cvv = @"put your cvv here";
 creditCardTokenizedPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardTokenizedPayment];
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -194,11 +203,14 @@ creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardPayment];
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -242,11 +254,14 @@ creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardPayment];
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -288,11 +303,14 @@ bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
 bankPayment.amount = @"put your transaction amount here";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:bankPayment];
 
-[CTSUtility requestBillAmount:@"1.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -327,7 +345,7 @@ bankPayment.amount = @"put your transaction amount here";
 ----
 
 ## Split Payments
-Split Payments allow the users to pay partial amount using the wallet and remaining amount using other payment options such as Credit Card, Debit Card or Netbanking.
+Split Payments allow the users to pay partial amount using the wallet and remaining amount using other payment options such as Credit Card, Debit Card or Net-banking.
 
 Suppose: Total Transaction Amount is &#8377; 100.
 Citrus Cash Balance: &#8377; 50
@@ -342,27 +360,35 @@ mvcPayment.name = @"put your name here";
 mvcPayment.campaignCode = @"put your campaign code here";
 mvcPayment.amount = @"100";
 
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
 // Set the transaction amount for the particular payment option.
 [paymentDetailUpdate addPaymentOptions:mvcPayment];
 
-// Remaing amount to be paid using other payment option is 80.
+// Remaining amount to be paid using other payment option is 80.
 
 ~~~
 
 ##### Netbanking
 
 ~~~{.m}
+
 CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
 bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
 bankPayment.amount = @"put your transaction amount here";
 
+// Set the transaction amount for the particular payment option.
+[paymentDetailUpdate addPaymentOptions:bankPayment];
+
 ~~~
 
 ##### Or CreditCard
 
 ~~~{.m}
+
 CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
@@ -370,12 +396,16 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Set the transaction amount for the particular payment option.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ##### Or DebitCard
 
 ~~~{.m}
+
 CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
@@ -383,59 +413,64 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Set the transaction amount for the particular payment option.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ~~~{.m}
 
-    [CTSUtility requestBillAmount:@"1.0"
-                          billURL:BillUrl
-                         callback:^(CTSBill *bill,
-                                    NSError *error) {
-                             if (error) {
-                                 [UIUtility toastMessageOnScreen:error.localizedDescription];
-                             }
-                             else {
-                                 [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
-                                                                        withContact:contactInfo
-                                                                           withBill:bill
-                                                            andParentViewController:self
-                                                                  completionHandler:^(CTSPaymentTransaction *paymentTransaction,
-                                                                                      NSError *error) {
-                                                                      if (error) {
-                                                                          // Your code to handle error.
-
-                                                                          [UIUtility toastMessageOnScreen:error.localizedDescription];
-                                                                      }
-                                                                      else {
-                                                                          // Your code to handle success.
-
-                                                                          NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
-                                                                          [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
-                                                                      }
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
+                     callback:^(CTSBill *bill,
+                                NSError *error) {
+                         if (error) {
+                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                         }
+                         else {
+                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
+                                                                    withContact:contactInfo
+                                                                       withBill:bill
+                                                        andParentViewController:self
+                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                                  NSError *error) {
+                                                                  if (error) {
+                                                                      // Your code to handle error.
                                                                       
-                                                                  }];
-                             }
-                             
-                         }];
+                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
+                                                                  }
+                                                                  else {
+                                                                      // Your code to handle success.
+                                                                      
+                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
+                                                                  }
+                                                                  
+                                                              }];
+                         }
+                         
+                     }];
 
 ~~~
 
 ----
 
-## Split Payments using Citrus Cash + Other Payment Option
+## Split Payments using Preapaid + Other Payment Option
 
 ~~~{.m}
 
 CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
 prepaidPayment.name = @"put your name here";
 prepaidPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:prepaidPayment]; // add payment options if you keen to single payment only otherwise add multiples way
 
-// Set the transaction amount for the particular payment option.
-[paymentDetailUpdate addPaymentOptions:mvcPayment];
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
 
-// Remaing amount to be paid using other payment option is 80.
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:prepaidPayment];
+
+// Remaining amount to be paid using other payment option is 80.
 
 ~~~
 
@@ -447,6 +482,9 @@ bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
 bankPayment.amount = @"put your transaction amount here";
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:bankPayment];
 
 ~~~
 
@@ -460,7 +498,9 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
 ~~~
 
 ##### Or DebitCard
@@ -473,47 +513,50 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ~~~{.m}
 
-    [CTSUtility requestBillAmount:@"1.0"
-                          billURL:BillUrl
-                         callback:^(CTSBill *bill,
-                                    NSError *error) {
-                             if (error) {
-                                 [UIUtility toastMessageOnScreen:error.localizedDescription];
-                             }
-                             else {
-                                 [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
-                                                                        withContact:contactInfo
-                                                                           withBill:bill
-                                                            andParentViewController:self
-                                                                  completionHandler:^(CTSPaymentTransaction *paymentTransaction,
-                                                                                      NSError *error) {
-                                                                      if (error) {
-                                                                          // Your code to handle error.
-
-                                                                          [UIUtility toastMessageOnScreen:error.localizedDescription];
-                                                                      }
-                                                                      else {
-                                                                          // Your code to handle success.
-
-                                                                          NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
-                                                                          [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
-                                                                      }
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
+                     callback:^(CTSBill *bill,
+                                NSError *error) {
+                         if (error) {
+                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                         }
+                         else {
+                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
+                                                                    withContact:contactInfo
+                                                                       withBill:bill
+                                                        andParentViewController:self
+                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                                  NSError *error) {
+                                                                  if (error) {
+                                                                      // Your code to handle error.
                                                                       
-                                                                  }];
-                             }
-                             
-                         }];
+                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
+                                                                  }
+                                                                  else {
+                                                                      // Your code to handle success.
+                                                                      
+                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
+                                                                  }
+                                                                  
+                                                              }];
+                         }
+                         
+                     }];
 
 ~~~
 
 ----
 
-## Split Payments using MVC + Citrus Cash + Other Payment Option
+## Split Payments using MVC + Prepaid + Other Payment Option
 
 ~~~{.m}
 
@@ -525,33 +568,39 @@ mvcPayment.amount = @"100";
 CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
 prepaidPayment.name = @"put your name here";
 prepaidPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:prepaidPayment]; // add payment options if you keen to single payment only otherwise add multiples way
 
-// Set the transaction amount for the particular payment option.
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
+// Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:mvcPayment];
 
-
-// Set the transaction amount for the particular payment option.
+// Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:prepaidPayment];
 
-// Remaing amount to be paid using other payment option is 80.
+// Remaining amount to be paid using other payment option is 80.
 
 ~~~
 
 ##### Netbanking
 
 ~~~{.m}
+
 CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
 bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
 bankPayment.amount = @"put your transaction amount here";
 
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:bankPayment];
+
 ~~~
 
 ##### Or CreditCard
 
 ~~~{.m}
+
 CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
@@ -559,12 +608,16 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ##### Or DebitCard
 
 ~~~{.m}
+
 CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
@@ -572,40 +625,43 @@ creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCa
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
 creditCardPayment.amount = @"put your transaction amount here";
-[paymentDetailUpdate addPaymentOptions:creditCardPayment]; // add payment options if you keen to single payment only otherwise add multiples way
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ~~~{.m}
 
-    [CTSUtility requestBillAmount:@"1.0"
-                          billURL:BillUrl
-                         callback:^(CTSBill *bill,
-                                    NSError *error) {
-                             if (error) {
-                                 [UIUtility toastMessageOnScreen:error.localizedDescription];
-                             }
-                             else {
-                                 [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
-                                                                        withContact:contactInfo
-                                                                           withBill:bill
-                                                            andParentViewController:self
-                                                                  completionHandler:^(CTSPaymentTransaction *paymentTransaction,
-                                                                                      NSError *error) {
-                                                                      if (error) {
-                                                                          // Your code to handle error.
-
-                                                                          [UIUtility toastMessageOnScreen:error.localizedDescription];
-                                                                      }
-                                                                      else {
-                                                                          // Your code to handle success.
-
-                                                                          NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
-                                                                          [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
-                                                                      }
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator url here"
+                     callback:^(CTSBill *bill,
+                                NSError *error) {
+                         if (error) {
+                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                         }
+                         else {
+                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
+                                                                    withContact:contactInfo
+                                                                       withBill:bill
+                                                        andParentViewController:self
+                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                                  NSError *error) {
+                                                                  if (error) {
+                                                                      // Your code to handle error.
                                                                       
-                                                                  }];
-                             }
-                             
-                         }];
+                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
+                                                                  }
+                                                                  else {
+                                                                      // Your code to handle success.
+                                                                      
+                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
+                                                                  }
+                                                                  
+                                                              }];
+                         }
+                         
+                     }];
 
 ~~~
