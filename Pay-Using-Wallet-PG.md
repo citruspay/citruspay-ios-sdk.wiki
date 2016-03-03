@@ -1,10 +1,13 @@
 ### Pay Using Wallet PG
 
-#### Paying through Wallet will enable the user using any of the payment instrument like Citrus Cash and/or MVC and/or Cards and/or Net-banking.
+#### Paying through Wallet will enable the user using any of the payment instrument like Prepaid and/or MVC and/or Cards and/or Net-banking.
 The user can choose to pay using just one or a combination of above payment modes.
 
 Following are the steps to implement wallet payments.
-* Get Wallet/Get Payment Info
+
+Use following code to get the saved payment instruments, a Saved payment instruments also will have a token which looks like this 5115669e6129247a1e7a3599ea58e947, this can be used for payment using this instruments. you won't need to collect the card / NB information except CVV from user again.
+
+* Get Wallet / Get Payment Info
 
 ~~~{.m}
 
@@ -40,7 +43,7 @@ Following are the steps to implement wallet payments.
 ~~~
 
 This will return the list of payment options for the logged in user.
-The list includes all the saved payment instruments as well as Citrus Cash and MVC as payment modes.
+The list includes all the saved payment instruments as well as Prepaid and MVC as payment modes.
 
 You need to present user with the UI to decide to the user using which payment instrument the user wants to make the payment.
 
@@ -142,7 +145,9 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 ~~~
 
 
-### Payment Using Saved Cards
+### Payment Using Saved payment instruments (A.K.A. Tokenized payments)
+
+Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments) Obtain users saved cards / NB and use this method to pay using saved payment instruments, Citrus server returns a token in each of the saved accounts. You only need send this token and CVV (cvv is not saved along with the other card information only in case of card payment) for doing the payment, rest of the information will be fetched by the Citrus server from its database using this token.
 
 ~~~{.m}
 
@@ -195,19 +200,19 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
-creditCardPayment.cardNumber = @"put your card number here";
-creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
-creditCardPayment.name = @"put your name here";
-creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+CTSPaymentOptions *debitCardPayment = [[CTSPaymentOptions alloc] initWithDebitCard];
+debitCardPayment.cardNumber = @"put your card number here";
+debitCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
+debitCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
+debitCardPayment.name = @"put your name here";
+debitCardPayment.cvv = @"put your cvv here";
+debitCardPayment.amount = @"put your transaction amount here";
 
 // Initialize the CTSWalletPaymentDetailUpdate Class & create object
 CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
 
 // Add payment option for this transaction amount.
-[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+[paymentDetailUpdate addPaymentOptions:debitCardPayment];
 
 [CTSUtility requestBillAmount:@"put your total transaction amount here"
                       billURL:@"put your bill generator url here"
@@ -246,7 +251,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
+CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard];
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
 creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
@@ -348,17 +353,17 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 Split Payments allow the users to pay partial amount using the wallet and remaining amount using other payment options such as Credit Card, Debit Card or Net-banking.
 
 Suppose: Total Transaction Amount is &#8377; 100.
-Citrus Cash Balance: &#8377; 50
-MVC Balance: &#8377; 30
+Prepaid Balance: &#8377; 50
+MVC Balance: &#8377; 50
 
 ## Split Payments using MVC + Other Payment Option
 
 ~~~{.m}
 
 CTSPaymentOptions *mvcPayment = [[CTSPaymentOptions alloc] initWithMVC];
-mvcPayment.name = @"put your name here";
-mvcPayment.campaignCode = @"put your campaign code here";
-mvcPayment.amount = @"100";
+mvcPayment.name = @"Tester";
+mvcPayment.campaignCode = @"VCASH";
+mvcPayment.amount = @"50";
 
 // Initialize the CTSWalletPaymentDetailUpdate Class & create object
 CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
@@ -366,7 +371,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 // Set the transaction amount for the particular payment option.
 [paymentDetailUpdate addPaymentOptions:mvcPayment];
 
-// Remaining amount to be paid using other payment option is 80.
+// Remaining amount to be paid using other payment option is 50.
 
 ~~~
 
@@ -378,7 +383,7 @@ CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
 bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
-bankPayment.amount = @"put your transaction amount here";
+bankPayment.amount = @"50";
 
 // Set the transaction amount for the particular payment option.
 [paymentDetailUpdate addPaymentOptions:bankPayment];
@@ -389,13 +394,13 @@ bankPayment.amount = @"put your transaction amount here";
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
+CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard];
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
 creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+creditCardPayment.amount = @"50";
 
 // Set the transaction amount for the particular payment option.
 [paymentDetailUpdate addPaymentOptions:creditCardPayment];
@@ -406,22 +411,22 @@ creditCardPayment.amount = @"put your transaction amount here";
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
-creditCardPayment.cardNumber = @"put your card number here";
-creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
-creditCardPayment.name = @"put your name here";
-creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+CTSPaymentOptions *debitCardPayment = [[CTSPaymentOptions alloc] initWithDebitCard];
+debitCardPayment.cardNumber = @"put your card number here";
+debitCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
+debitCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
+debitCardPayment.name = @"put your name here";
+debitCardPayment.cvv = @"put your cvv here";
+debitCardPayment.amount = @"50";
 
 // Set the transaction amount for the particular payment option.
-[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+[paymentDetailUpdate addPaymentOptions:debitCardPayment];
 
 ~~~
 
 ~~~{.m}
 
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
+[CTSUtility requestBillAmount:@"100"
                       billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
@@ -461,8 +466,8 @@ creditCardPayment.amount = @"put your transaction amount here";
 ~~~{.m}
 
 CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
-prepaidPayment.name = @"put your name here";
-prepaidPayment.amount = @"put your transaction amount here";
+prepaidPayment.name = @"Tester";
+prepaidPayment.amount = @"50";
 
 // Initialize the CTSWalletPaymentDetailUpdate Class & create object
 CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
@@ -470,7 +475,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:prepaidPayment];
 
-// Remaining amount to be paid using other payment option is 80.
+// Remaining amount to be paid using other payment option is 50.
 
 ~~~
 
@@ -481,7 +486,7 @@ CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
 bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
-bankPayment.amount = @"put your transaction amount here";
+bankPayment.amount = @"50";
 
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:bankPayment];
@@ -491,37 +496,40 @@ bankPayment.amount = @"put your transaction amount here";
 ##### Or CreditCard
 
 ~~~{.m}
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
+
+CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard];
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
 creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+creditCardPayment.amount = @"50";
 
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardPayment];
+
 ~~~
 
 ##### Or DebitCard
 
 ~~~{.m}
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
-creditCardPayment.cardNumber = @"put your card number here";
-creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
-creditCardPayment.name = @"put your name here";
-creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+
+CTSPaymentOptions *debitCardPayment = [[CTSPaymentOptions alloc] initWithDebitCard];
+debitCardPayment.cardNumber = @"put your card number here";
+debitCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
+debitCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
+debitCardPayment.name = @"put your name here";
+debitCardPayment.cvv = @"put your cvv here";
+debitCardPayment.amount = @"50";
 
 // Add payment option for this transaction amount.
-[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+[paymentDetailUpdate addPaymentOptions:debitCardPayment];
 
 ~~~
 
 ~~~{.m}
 
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
+[CTSUtility requestBillAmount:@"100"
                       billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
@@ -561,13 +569,13 @@ creditCardPayment.amount = @"put your transaction amount here";
 ~~~{.m}
 
 CTSPaymentOptions *mvcPayment = [[CTSPaymentOptions alloc] initWithMVC];
-mvcPayment.name = @"put your name here";
-mvcPayment.campaignCode = @"put your campaign code here";
-mvcPayment.amount = @"100";
+mvcPayment.name = @"Tester";
+mvcPayment.campaignCode = @"VCASH";
+mvcPayment.amount = @"20";
 
 CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
-prepaidPayment.name = @"put your name here";
-prepaidPayment.amount = @"put your transaction amount here";
+prepaidPayment.name = @"Tester";
+prepaidPayment.amount = @"20";
 
 // Initialize the CTSWalletPaymentDetailUpdate Class & create object
 CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
@@ -578,7 +586,7 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:prepaidPayment];
 
-// Remaining amount to be paid using other payment option is 80.
+// Remaining amount to be paid using other payment option is 60.
 
 ~~~
 
@@ -590,7 +598,7 @@ CTSPaymentOptions *bankPayment = [[CTSPaymentOptions alloc] initWithNetBanking];
 bankPayment.bank = @"put your bank name here";
 bankPayment.issuerCode = @"put your issuer code here";
 bankPayment.name = @"put your name here";
-bankPayment.amount = @"put your transaction amount here";
+bankPayment.amount = @"60";
 
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:bankPayment];
@@ -601,13 +609,13 @@ bankPayment.amount = @"put your transaction amount here";
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
+CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard];
 creditCardPayment.cardNumber = @"put your card number here";
 creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
 creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
 creditCardPayment.name = @"put your name here";
 creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+creditCardPayment.amount = @"60";
 
 // Add payment option for this transaction amount.
 [paymentDetailUpdate addPaymentOptions:creditCardPayment];
@@ -618,22 +626,22 @@ creditCardPayment.amount = @"put your transaction amount here";
 
 ~~~{.m}
 
-CTSPaymentOptions *creditCardPayment = [[CTSPaymentOptions alloc] initWithCreditCard]; //if its DC use initWithDebitCard
-creditCardPayment.cardNumber = @"put your card number here";
-creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
-creditCardPayment.name = @"put your name here";
-creditCardPayment.cvv = @"put your cvv here";
-creditCardPayment.amount = @"put your transaction amount here";
+CTSPaymentOptions *debitCardPayment = [[CTSPaymentOptions alloc] initWithDebitCard];
+debitCardPayment.cardNumber = @"put your card number here";
+debitCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
+debitCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber]; // fetch card scheme
+debitCardPayment.name = @"put your name here";
+debitCardPayment.cvv = @"put your cvv here";
+debitCardPayment.amount = @"60";
 
 // Add payment option for this transaction amount.
-[paymentDetailUpdate addPaymentOptions:creditCardPayment];
+[paymentDetailUpdate addPaymentOptions:debitCardPayment];
 
 ~~~
 
 ~~~{.m}
 
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
+[CTSUtility requestBillAmount:@"100"
                       billURL:@"put your bill generator url here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
