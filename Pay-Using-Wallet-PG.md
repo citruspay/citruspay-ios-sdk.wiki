@@ -355,6 +355,73 @@ Split Payments allow the users to pay partial amount using the wallet and remain
 Suppose: Total Transaction Amount is &#8377; 100,
 Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
+## Split Payments using MVC + Prepaid
+
+~~~{.m}
+
+CTSPaymentOptions *mvcPayment = [[CTSPaymentOptions alloc] initWithMVC];
+mvcPayment.name = @"Tester";
+mvcPayment.campaignCode = @"VCASH";
+mvcPayment.amount = @"50";
+
+// Initialize the CTSWalletPaymentDetailUpdate Class & create object
+CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+
+// Set the transaction amount for the particular payment option.
+[paymentDetailUpdate addPaymentOptions:mvcPayment];
+
+// Remaining amount to be paid using other payment option is 50.
+
+~~~
+
+##### Prepaid
+
+~~~{.m}
+
+CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
+prepaidPayment.name = @"Tester";
+prepaidPayment.amount = @"50";
+
+// Add payment option for this transaction amount.
+[paymentDetailUpdate addPaymentOptions:prepaidPayment];
+
+~~~
+
+~~~{.m}
+
+[CTSUtility requestBillAmount:@"100"
+                      billURL:@"put your bill generator url here"
+                     callback:^(CTSBill *bill,
+                                NSError *error) {
+                         if (error) {
+                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                         }
+                         else {
+                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
+                                                                    withContact:contactInfo
+                                                                       withBill:bill
+                                                        andParentViewController:self
+                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                                  NSError *error) {
+                                                                  if (error) {
+                                                                      // Your code to handle error.
+                                                                      
+                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
+                                                                  }
+                                                                  else {
+                                                                      // Your code to handle success.
+                                                                      
+                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
+                                                                  }
+                                                                  
+                                                              }];
+                         }
+                         
+                     }];
+
+~~~
+
 ## Split Payments using MVC + Other Payment Option
 
 ~~~{.m}
