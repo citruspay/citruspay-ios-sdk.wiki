@@ -352,8 +352,8 @@ CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpda
 ## Split Payments
 Split Payments allow the users to pay partial amount using the wallet and remaining amount using other payment options such as Credit Card, Debit Card or Net-banking.
 
-Suppose: Total Transaction Amount is &#8377; 100
- Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
+Suppose: Total Transaction Amount is &#8377; 100,
+Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 ## Split Payments using MVC + Other Payment Option
 
