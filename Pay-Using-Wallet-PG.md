@@ -86,9 +86,9 @@ CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
                                                         
                                                         NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
                                                         
-                                                        NSString *paymentStatus = [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"];
+                                                        NSString *paymentStatus = paymentTransaction.paymentTransaction[@"TxStatus"];
                                                         if ([paymentStatus length] == 0) {
-                                                            paymentStatus = [paymentTransaction.paymentTransaction valueForKey:@"Reason"];
+                                                            paymentStatus = paymentTransaction.paymentTransaction[@"Reason"];
                                                         }
                                                         
                                                         [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", paymentStatus]];
