@@ -67,7 +67,10 @@ CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
-                             [UIUtility toastMessageOnScreen:[error localizedDescription]];
+                             
+                             [UIUtility toastMessageOnScreen:
+                              [error localizedDescription]];
+                             
                          }
                          else {
                              [paymentLayer requestWalletPGPayment:paymentOptionsList
