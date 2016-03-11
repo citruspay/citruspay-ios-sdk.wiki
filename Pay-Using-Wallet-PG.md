@@ -53,43 +53,49 @@ Following are the steps to implement wallet payments.
 
 ~~~{.m}
 
-CTSPaymentOptions *prepaidPayment = [[CTSPaymentOptions alloc] initWithPrepiadCard];
-prepaidPayment.name = @"put your name here";
-prepaidPayment.amount = @"put your transaction amount here";
+// create object for CTSPaymentOptionsList Class.
+CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
 
-// Initialize the CTSWalletPaymentDetailUpdate Class & create object
-CTSWalletPaymentDetailUpdate *paymentDetailUpdate = [[CTSWalletPaymentDetailUpdate alloc] init];
+CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
 
-// Add payment option for this transaction amount.
-[paymentDetailUpdate addPaymentOptions:prepaidPayment]; 
+// Set the transaction amount for this payment option.
+[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
+                              forPayment:prepaidPayment];
 
 [CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator url here"
+                      billURL:@"put your bill generator URL here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
-                             [UIUtility toastMessageOnScreen:error.localizedDescription];
+                             [UIUtility toastMessageOnScreen:[error localizedDescription]];
                          }
                          else {
-                             [paymentLayer requestCitrusWalletChargeWithPayment:paymentDetailUpdate
-                                                                    withContact:contactInfo
-                                                                       withBill:bill
-                                                        andParentViewController:self
-                                                              completionHandler:^(CTSPaymentTransaction *paymentTransaction,
-                                                                                  NSError *error) {
-                                                                  if (error) {
-                                                                      // Your code to handle error.
-                                                                      
-                                                                      [UIUtility toastMessageOnScreen:error.localizedDescription];
-                                                                  }
-                                                                  else {
-                                                                      // Your code to handle success.
-                                                                      
-                                                                      NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
-                                                                      [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"]]];
-                                                                  }
-                                                                  
-                                                              }];
+                             [paymentLayer requestWalletPGPayment:paymentOptionsList
+                                                      withContact:contactInfo
+                                                         withBill:bill
+                                          andParentViewController:self
+                                                completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                                    NSError *error) {
+                                                    if (error) {
+                                                        // Your code to handle error.
+                                                        
+                                                        [UIUtility toastMessageOnScreen:[error localizedDescription]];
+                                                    }
+                                                    else {
+                                                        // Your code to handle success.
+                                                        
+                                                        NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                        
+                                                        NSString *paymentStatus = [paymentTransaction.paymentTransaction valueForKey:@"TxStatus"];
+                                                        if ([paymentStatus length] == 0) {
+                                                            paymentStatus = [paymentTransaction.paymentTransaction valueForKey:@"Reason"];
+                                                        }
+                                                        
+                                                        [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", paymentStatus]];
+                                                        
+                                                    }
+                                                    
+                                                }];
                          }
                          
                      }];
