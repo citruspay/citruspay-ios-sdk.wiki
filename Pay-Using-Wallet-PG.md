@@ -53,7 +53,7 @@ Following are the steps to implement wallet payments.
 
 ~~~{.m}
 
-// create object for CTSPaymentOptionsList Class.
+// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
 CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
 
 CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
@@ -62,15 +62,14 @@ CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
 [paymentOptionsList setTransactionAmount:@"put your transaction amount here"
                               forPayment:prepaidPayment];
 
-[CTSUtility requestBillAmount:@"2.0"
-                      billURL:BillUrl
+[CTSUtility requestBillAmount:@"put your total transaction amount here"
+                      billURL:@"put your bill generator URL here"
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
                              
                              [UIUtility toastMessageOnScreen:
                               [error localizedDescription]];
-                             
                          }
                          else {
                              [paymentLayer requestWalletPGPayment:paymentOptionsList
