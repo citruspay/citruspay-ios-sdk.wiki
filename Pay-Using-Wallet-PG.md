@@ -62,8 +62,8 @@ CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
 [paymentOptionsList setTransactionAmount:@"put your transaction amount here"
                               forPayment:prepaidPayment];
 
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
+[CTSUtility requestBillAmount:@"2.0"
+                      billURL:BillUrl
                      callback:^(CTSBill *bill,
                                 NSError *error) {
                          if (error) {
@@ -74,25 +74,32 @@ CTSPaymentOptions *prepaidPayment = [CTSPaymentOptions PrepaidOption];
                                                       withContact:contactInfo
                                                          withBill:bill
                                           andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *paymentTransaction,
+                                                completionHandler:^(CTSPaymentTransaction *
+                                                                    paymentTransaction,
                                                                     NSError *error) {
                                                     if (error) {
                                                         // Your code to handle error.
                                                         
-                                                        [UIUtility toastMessageOnScreen:[error localizedDescription]];
+                                                        [UIUtility toastMessageOnScreen:
+                                                         [error localizedDescription]];
                                                     }
                                                     else {
                                                         // Your code to handle success.
                                                         
-                                                        NSLog(@"paymentTransaction.paymentTransaction %@", paymentTransaction.paymentTransaction);
+                                                        NSLog(@"response %@",
+                                                              paymentTransaction.paymentTransaction);
                                                         
-                                                        NSString *paymentStatus = paymentTransaction.paymentTransaction[@"TxStatus"];
+                                                        NSString *paymentStatus =
+                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
+                                                        
                                                         if ([paymentStatus length] == 0) {
-                                                            paymentStatus = paymentTransaction.paymentTransaction[@"Reason"];
+                                                            paymentStatus =
+                                                            paymentTransaction.paymentTransaction[@"Reason"];
                                                         }
                                                         
-                                                        [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Payment Status: %@", paymentStatus]];
-                                                        
+                                                        [UIUtility toastMessageOnScreen:
+                                                         [NSString stringWithFormat:@"Payment Status: %@",
+                                                          paymentStatus]];
                                                     }
                                                     
                                                 }];
