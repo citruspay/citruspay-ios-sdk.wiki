@@ -1,4 +1,8 @@
-###[3.4.0] one tap payment
+###[3.5.0] 
+######[ enhancement ] Easier User Creation Authentication Flow, Master Link
+
+
+###[3.4.0] 
 ######[ new feature ] [one tap payment](https://github.com/citruspay/open-ios/wiki/One-Tap-Payment)
 
 ###[3.3.1]
