@@ -1,5 +1,6 @@
 ###[3.5.0] 
 ######[ enhancement ] Easier User Creation Authentication Flow, Master Link
+######[ enhancement ] Merchant wise Payment option filteration
 
 
 ###[3.4.0] 
