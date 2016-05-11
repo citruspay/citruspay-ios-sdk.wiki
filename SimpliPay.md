@@ -1,4 +1,4 @@
-### Smart Payment
+### SimpliPay
 
 #### Paying through Wallet will enable the user using any of the payment instrument like Prepaid and/or MVC and/or Cards and/or Net-Banking.
 The user can choose to pay using just one or a combination of above payment modes.
@@ -101,24 +101,23 @@ Overall this will useful when your planing to display users consumer profile (sa
                                                          cvv:@"000"];
                                  }
                                  // Pay using simplified payment interface
-                                 [paymentLayer smartPay:amountDistribution.totalAmount
-                                                billURL:BillUrl
-                                          paymentOption:debitCardPayment
-                                                 useMVC:amountDistribution.useMVC
-                                                useCash:amountDistribution.useCash
-                                        useDynamicPrice:NO
-                                               ruleInfo:nil
-                                andParentViewController:self
-                                      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                                                          NSError *error) {
-                                          if (error) {
-                                              NSLog(@"error %@", [error localizedDescription]);
-                                          }
-                                          else {
-                                              NSLog(@"response %@", paymentReceipt.toDictionary);
-                                          }
-                                          
-                                      }];
+                                 [paymentLayer simpliPay:amountDistribution.totalAmount
+                                                 billURL:BillUrl
+                                           paymentOption:debitCardPayment
+                                                  useMVC:amountDistribution.useMVC
+                                                 useCash:amountDistribution.useCash
+                                         useDynamicPrice:NO
+                                                ruleInfo:nil
+                                 andParentViewController:self
+                                       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                                           NSError *error) {
+                                           if (error) {
+                                               NSLog(@"error %@", [error localizedDescription]);
+                                           }
+                                           else {
+                                               NSLog(@"response %@", paymentReceipt.toDictionary);
+                                           }
+                                       }];
                              }
                          }];
 ~~~
@@ -129,46 +128,46 @@ Overall this will useful when your planing to display users consumer profile (sa
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:nil
-                useMVC:NO
-               useCash:YES
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:nil
+                 useMVC:NO
+                useCash:YES
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ### Payment Using MVC (Merchant Virtual Currency) (If the MVC balance is sufficient)
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:nil
-                useMVC:YES
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:nil
+                 useMVC:YES
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 
@@ -204,23 +203,23 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:paymentOption
-                useMVC:NO
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:paymentOption
+                 useMVC:NO
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ### Payment Using Net-Banking
@@ -232,23 +231,23 @@ CTSPaymentOptions *bankPayment =
                          issuerCode:@"set your issuer code here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:bankPayment
-                useMVC:NO
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:bankPayment
+                 useMVC:NO
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ### Payment Using Debit Card
@@ -261,23 +260,23 @@ CTSPaymentOptions *debitCardPayment =
                                cvv:@"set your cvv here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:debitCardPayment
-                useMVC:NO
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:debitCardPayment
+                 useMVC:NO
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ### Payment Using Credit Card
@@ -290,23 +289,23 @@ CTSPaymentOptions *creditCardPayment =
                                 cvv:@"set your cvv here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:creditCardPayment
-                useMVC:NO
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:creditCardPayment
+                 useMVC:NO
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ----
@@ -321,23 +320,23 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:nil
-                useMVC:YES
-               useCash:YES
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:nil
+                 useMVC:YES
+                useCash:YES
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ## Split Payments using MVC + Other Payment Option
@@ -379,23 +378,23 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:paymentOption
-                useMVC:YES
-               useCash:NO
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:paymentOption
+                 useMVC:YES
+                useCash:NO
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ----
@@ -439,23 +438,23 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:paymentOption
-                useMVC:NO
-               useCash:YES
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:paymentOption
+                 useMVC:NO
+                useCash:YES
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ----
@@ -501,23 +500,23 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:paymentOption
-                useMVC:YES
-               useCash:YES
-       useDynamicPrice:NO
-              ruleInfo:nil
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:paymentOption
+                 useMVC:YES
+                useCash:YES
+        useDynamicPrice:NO
+               ruleInfo:nil
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
 
 ###Dynamic Pricing, offer coupons, surcharge
@@ -596,21 +595,21 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"set your total transaction amount here"
-               billURL:@"set your bill generator URL here"
-         paymentOption:paymentOption
-                useMVC:NO
-               useCash:NO
-       useDynamicPrice:YES
-              ruleInfo:ruleInfo
+[paymentLayer simpliPay:@"set your total transaction amount here"
+                billURL:@"set your bill generator URL here"
+          paymentOption:paymentOption
+                 useMVC:NO
+                useCash:NO
+        useDynamicPrice:YES
+               ruleInfo:ruleInfo
 andParentViewController:self
-     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                         NSError *error) {
-         if (error) {
-             NSLog(@"error %@", [error localizedDescription]);
-         }
-         else {
-             NSLog(@"response %@", paymentReceipt.toDictionary);
-         }
-     }];
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
 ~~~
