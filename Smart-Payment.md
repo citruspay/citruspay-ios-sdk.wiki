@@ -55,6 +55,8 @@ Suppose: Total Transaction Amount is &#8377; 150,
 Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 It will return you determinant response & you to have manage further required payment option on the basis "enoughMVCAndCash" bool value & split your amount to proceed further. 
+
+~~~{.m}
 {
     "useMVC": "YES",
     "useCash": "YES",
@@ -64,6 +66,7 @@ It will return you determinant response & you to have manage further required pa
     "remainingAmount": "50.0",
     "totalAmount": "150.00",
 }
+~~~
 
 Overall this will useful when your planing to display users consumer profile (saved accounts) & on the basis of this response you can easily manage payment selection to proceed further.
 
