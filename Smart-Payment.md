@@ -74,64 +74,23 @@ andParentViewController:self
 ### Payment Using MVC (Merchant Virtual Currency) (If the MVC balance is sufficient)
 
 ~~~{.m}
-
-// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
-CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
-
-CTSPaymentOptions *mvcPayment = [CTSPaymentOptions MVCOption];
-mvcPayment.campaignCode = @"put your campaign code here";
-
-// Set the transaction amount for this payment option.
-[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
-                              forPayment:mvcPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             
-                             [UIUtility toastMessageOnScreen:
-                              [error localizedDescription]];
-                         }
-                         else {
-                             [paymentLayer requestWalletPGPayment:paymentOptionsList
-                                                      withContact:contactInfo
-                                                         withBill:bill
-                                          andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *
-                                                                    paymentTransaction,
-                                                                    NSError *error) {
-                                                    if (error) {
-                                                        // Your code to handle error.
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [error localizedDescription]];
-                                                    }
-                                                    else {
-                                                        // Your code to handle success.
-                                                        
-                                                        NSLog(@"response %@",
-                                                              paymentTransaction.paymentTransaction);
-                                                        
-                                                        NSString *paymentStatus =
-                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
-                                                        
-                                                        if ([paymentStatus length] == 0) {
-                                                            paymentStatus =
-                                                            paymentTransaction.paymentTransaction[@"Reason"];
-                                                        }
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [NSString stringWithFormat:@"Payment Status: %@",
-                                                          paymentStatus]];
-                                                    }
-                                                    
-                                                }];
-                         }
-                         
-                     }];
-
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:nil
+                useMVC:YES
+               useCash:NO
+       useDynamicPrice:NO
+              ruleInfo:nil
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
 ~~~
 
 
@@ -140,263 +99,111 @@ mvcPayment.campaignCode = @"put your campaign code here";
 Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments) Obtain users saved cards / NB and use this method to pay using saved payment instruments, Citrus server returns a token in each of the saved accounts. You only need send this token and CVV (cvv is not saved along with the other card information only in case of card payment) for doing the payment, rest of the information will be fetched by the Citrus server from its database using this token.
 
 ~~~{.m}
+// Create instance for CTSPaymentOptions Class & set payment details.
+CTSPaymentOptions *creditCardTokenizedPayment =
+[CTSPaymentOptions CreditCardTokenized:@"put your saved accounts token here"
+                                   cvv:@"put your cvv here"];
 
-// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
-CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
-
-CTSPaymentOptions *creditCardTokenizedPayment = [CTSPaymentOptions CreditCardOption];
-creditCardTokenizedPayment.savedCardToken = @"put your saved accounts token here";
-creditCardTokenizedPayment.name = @"put your name here";
-creditCardTokenizedPayment.cvv = @"put your cvv here";
-
-// Set the transaction amount for this payment option.
-[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
-                              forPayment:creditCardTokenizedPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             
-                             [UIUtility toastMessageOnScreen:
-                              [error localizedDescription]];
-                         }
-                         else {
-                             [paymentLayer requestWalletPGPayment:paymentOptionsList
-                                                      withContact:contactInfo
-                                                         withBill:bill
-                                          andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *
-                                                                    paymentTransaction,
-                                                                    NSError *error) {
-                                                    if (error) {
-                                                        // Your code to handle error.
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [error localizedDescription]];
-                                                    }
-                                                    else {
-                                                        // Your code to handle success.
-                                                        
-                                                        NSLog(@"response %@",
-                                                              paymentTransaction.paymentTransaction);
-                                                        
-                                                        NSString *paymentStatus =
-                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
-                                                        
-                                                        if ([paymentStatus length] == 0) {
-                                                            paymentStatus =
-                                                            paymentTransaction.paymentTransaction[@"Reason"];
-                                                        }
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [NSString stringWithFormat:@"Payment Status: %@",
-                                                          paymentStatus]];
-                                                    }
-                                                    
-                                                }];
-                         }
-                         
-                     }];
-
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:creditCardTokenizedPayment
+                useMVC:NO
+               useCash:NO
+       useDynamicPrice:NO
+              ruleInfo:nil
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
 ~~~
 
 ### Payment Using Net-Banking
 
 ~~~{.m}
+// Create instance for CTSPaymentOptions Class & set payment details.
+CTSPaymentOptions *bankPayment =
+[CTSPaymentOptions NetBankingOption:@"put your bank name here"
+                         issuerCode:@"put your issuer code here"];
 
-// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
-CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
-
-CTSPaymentOptions *bankPayment = [CTSPaymentOptions NetBankingOption];
-bankPayment.bank = @"put your bank name here";
-bankPayment.issuerCode = @"put your issuer code here";
-bankPayment.name = @"put your name here";
-
-// Set the transaction amount for this payment option.
-[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
-                              forPayment:bankPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             
-                             [UIUtility toastMessageOnScreen:
-                              [error localizedDescription]];
-                         }
-                         else {
-                             [paymentLayer requestWalletPGPayment:paymentOptionsList
-                                                      withContact:contactInfo
-                                                         withBill:bill
-                                          andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *
-                                                                    paymentTransaction,
-                                                                    NSError *error) {
-                                                    if (error) {
-                                                        // Your code to handle error.
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [error localizedDescription]];
-                                                    }
-                                                    else {
-                                                        // Your code to handle success.
-                                                        
-                                                        NSLog(@"response %@",
-                                                              paymentTransaction.paymentTransaction);
-                                                        
-                                                        NSString *paymentStatus =
-                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
-                                                        
-                                                        if ([paymentStatus length] == 0) {
-                                                            paymentStatus =
-                                                            paymentTransaction.paymentTransaction[@"Reason"];
-                                                        }
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [NSString stringWithFormat:@"Payment Status: %@",
-                                                          paymentStatus]];
-                                                    }
-                                                    
-                                                }];
-                         }
-                         
-                     }];
-
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:bankPayment
+                useMVC:NO
+               useCash:NO
+       useDynamicPrice:NO
+              ruleInfo:nil
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
 ~~~
 
 ### Payment Using Debit Card
 
 ~~~{.m}
+// Create instance for CTSPaymentOptions Class & set payment details.
+CTSPaymentOptions *debitCardPayment =
+[CTSPaymentOptions DebitCardOption:@"put your card number here"
+                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                               cvv:@"put your cvv here"];
 
-// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
-CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
-
-CTSPaymentOptions *debitCardPayment = [CTSPaymentOptions DebitCardOption];
-debitCardPayment.cardNumber = @"put your card number here";
-debitCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-debitCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber];
-debitCardPayment.name = @"put your name here";
-debitCardPayment.cvv = @"put your cvv here";
-
-// Set the transaction amount for this payment option.
-[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
-                              forPayment:debitCardPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             
-                             [UIUtility toastMessageOnScreen:
-                              [error localizedDescription]];
-                         }
-                         else {
-                             [paymentLayer requestWalletPGPayment:paymentOptionsList
-                                                      withContact:contactInfo
-                                                         withBill:bill
-                                          andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *
-                                                                    paymentTransaction,
-                                                                    NSError *error) {
-                                                    if (error) {
-                                                        // Your code to handle error.
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [error localizedDescription]];
-                                                    }
-                                                    else {
-                                                        // Your code to handle success.
-                                                        
-                                                        NSLog(@"response %@",
-                                                              paymentTransaction.paymentTransaction);
-                                                        
-                                                        NSString *paymentStatus =
-                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
-                                                        
-                                                        if ([paymentStatus length] == 0) {
-                                                            paymentStatus =
-                                                            paymentTransaction.paymentTransaction[@"Reason"];
-                                                        }
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [NSString stringWithFormat:@"Payment Status: %@",
-                                                          paymentStatus]];
-                                                    }
-                                                    
-                                                }];
-                         }
-                         
-                     }];
-
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:debitCardPayment
+                useMVC:NO
+               useCash:NO
+       useDynamicPrice:NO
+              ruleInfo:nil
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
 ~~~
 
 ### Payment Using Credit Card
 
 ~~~{.m}
+// Create instance for CTSPaymentOptions Class & set payment details.
+CTSPaymentOptions *creditCardPayment =
+[CTSPaymentOptions CreditCardOption:@"put your card number here"
+                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                                cvv:@"put your cvv here"];
 
-// Create object for CTSPaymentOptionsList Class to collect PaymentOptions.
-CTSPaymentOptionsList *paymentOptionsList = [CTSPaymentOptionsList new];
-
-CTSPaymentOptions *creditCardPayment = [CTSPaymentOptions CreditCardOption];
-creditCardPayment.cardNumber = @"put your card number here";
-creditCardPayment.cardExpiryDate = @"put your expiry date here"; // only mm/yyyy format
-creditCardPayment.cardScheme = [CTSUtility fetchCardSchemeForCardNumber:creditCardPayment.cardNumber];
-creditCardPayment.name = @"put your name here";
-creditCardPayment.cvv = @"put your cvv here";
-
-// Set the transaction amount for this payment option.
-[paymentOptionsList setTransactionAmount:@"put your transaction amount here"
-                              forPayment:creditCardPayment];
-
-[CTSUtility requestBillAmount:@"put your total transaction amount here"
-                      billURL:@"put your bill generator URL here"
-                     callback:^(CTSBill *bill,
-                                NSError *error) {
-                         if (error) {
-                             
-                             [UIUtility toastMessageOnScreen:
-                              [error localizedDescription]];
-                         }
-                         else {
-                             [paymentLayer requestWalletPGPayment:paymentOptionsList
-                                                      withContact:contactInfo
-                                                         withBill:bill
-                                          andParentViewController:self
-                                                completionHandler:^(CTSPaymentTransaction *
-                                                                    paymentTransaction,
-                                                                    NSError *error) {
-                                                    if (error) {
-                                                        // Your code to handle error.
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [error localizedDescription]];
-                                                    }
-                                                    else {
-                                                        // Your code to handle success.
-                                                        
-                                                        NSLog(@"response %@",
-                                                              paymentTransaction.paymentTransaction);
-                                                        
-                                                        NSString *paymentStatus =
-                                                        paymentTransaction.paymentTransaction[@"TxStatus"];
-                                                        
-                                                        if ([paymentStatus length] == 0) {
-                                                            paymentStatus =
-                                                            paymentTransaction.paymentTransaction[@"Reason"];
-                                                        }
-                                                        
-                                                        [UIUtility toastMessageOnScreen:
-                                                         [NSString stringWithFormat:@"Payment Status: %@",
-                                                          paymentStatus]];
-                                                    }
-                                                }];
-                         }
-                     }];
-
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:creditCardPayment
+                useMVC:NO
+               useCash:NO
+       useDynamicPrice:NO
+              ruleInfo:nil
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
 ~~~
 
 ----
