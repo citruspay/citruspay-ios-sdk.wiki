@@ -77,7 +77,7 @@ andParentViewController:self
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *debitCardPayment =
 [CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" //only mm/yyyy format
+                    cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
                                cvv:@"put your cvv here"];
 
 [paymentLayer loadMoney:@"put your total transaction amount here"
@@ -101,7 +101,7 @@ andParentViewController:self
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *creditCardPayment =
 [CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" //only mm/yyyy format
+                     cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
                                 cvv:@"put your cvv here"];
 
 [paymentLayer loadMoney:@"put your total transaction amount here"
