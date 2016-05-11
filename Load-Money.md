@@ -33,6 +33,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Load money using simplified payment interface
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
           paymentOption:paymentOption
@@ -56,6 +57,7 @@ CTSPaymentOptions *bankPayment =
 [CTSPaymentOptions NetBankingOption:@"put your bank name here"
                          issuerCode:@"put your issuer code here"];
 
+// Load money using simplified payment interface
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
           paymentOption:bankPayment
@@ -80,6 +82,7 @@ CTSPaymentOptions *debitCardPayment =
                     cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
                                cvv:@"put your cvv here"];
 
+// Load money using simplified payment interface
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
           paymentOption:debitCardPayment
@@ -104,6 +107,7 @@ CTSPaymentOptions *creditCardPayment =
                      cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
                                 cvv:@"put your cvv here"];
 
+// Load money using simplified payment interface
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
           paymentOption:creditCardPayment
