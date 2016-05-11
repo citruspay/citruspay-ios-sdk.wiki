@@ -11,7 +11,7 @@ Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingTokenized:@"put your saved accounts token here"];
+[CTSPaymentOptions NetBankingTokenized:@"set your saved accounts token here"];
 ~~~
 
 ##### Or Credit Card Tokenized
@@ -19,8 +19,8 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardTokenized:@"put your saved accounts token here"
-                                   cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardTokenized:@"set your saved accounts token here"
+                                   cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card Tokenized
@@ -28,14 +28,14 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardTokenized:@"put your saved accounts token here"
-                                  cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardTokenized:@"set your saved accounts token here"
+                                  cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"put your total transaction amount here"
-              returnURL:@"put your return URL here"
+[paymentLayer loadMoney:@"set your total transaction amount here"
+              returnURL:@"set your return URL here"
           paymentOption:paymentOption
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
@@ -54,12 +54,12 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *bankPayment =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"put your total transaction amount here"
-              returnURL:@"put your return URL here"
+[paymentLayer loadMoney:@"set your total transaction amount here"
+              returnURL:@"set your return URL here"
           paymentOption:bankPayment
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
@@ -78,13 +78,13 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *debitCardPayment =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here"//only mm/yyyy format
+                               cvv:@"set your cvv here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"put your total transaction amount here"
-              returnURL:@"put your return URL here"
+[paymentLayer loadMoney:@"set your total transaction amount here"
+              returnURL:@"set your return URL here"
           paymentOption:debitCardPayment
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
@@ -103,13 +103,13 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *creditCardPayment =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here"//only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here"//only mm/yyyy format
+                                cvv:@"set your cvv here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"put your total transaction amount here"
-              returnURL:@"put your return URL here"
+[paymentLayer loadMoney:@"set your total transaction amount here"
+              returnURL:@"set your return URL here"
           paymentOption:creditCardPayment
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
