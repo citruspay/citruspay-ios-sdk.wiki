@@ -412,3 +412,97 @@ andParentViewController:self
          }
      }];
 ~~~
+
+###Dynamic Pricing, offer coupons, surcharge.
+
+Using dynamic pricing you can apply surcharge or discount or even issue a coupon to the user.
+
+There are three ways in which rule can be applied
+
+#####SearchAndApply
+Search and apply will search for the possible rule depending upon the input data. 
+The rule can be applied on the payment mode or card bin range or user details etc.
+The system will check for matching rule using the input data and apply the rule and return the altered amount if proper rule was found. Once the request is successful the user can make transaction for the altered amount.
+The input parameters will be transaction amount, payment details, userDetails , valid bill url .
+
+~~~{.m}
+CTSRuleInfo *ruleInfo = [[CTSRuleInfo alloc] init];
+ruleInfo.originalAmount = @"100";
+ruleInfo.operationType = DPRequestTypeSearchAndApply;
+~~~
+    
+#####CalculatePricing
+Calculate pricing will search for the given rule name and apply the rule, if rule with given name is found, it will return the altered amount. Once the request is successful the user can make transaction for altered amount.
+The input parameters will be transaction amount, payment details, user details and rule name, valid bill url
+    
+~~~{.m}
+CTSRuleInfo *ruleInfo = [[CTSRuleInfo alloc] init];
+ruleInfo.ruleName = @"MonsoonSale";
+ruleInfo.originalAmount = @"100";
+ruleInfo.operationType = DPRequestTypeCalculate;
+~~~
+
+#####ValidateRule
+Validate rule will be used to validate the whether the rule is properly applied or not. 
+The input values will be transaction amount, payment details, user details, rule name and altered amount.
+System will search for the given rule and apply the rule and check whether the given altered amount matches with the generated altered amount. Once the rule is validated you can proceed for the transaction with altered amount.
+
+~~~{.m}
+CTSRuleInfo *ruleInfo = [[CTSRuleInfo alloc] init];
+ruleInfo.ruleName = @"50PrecentOff";
+ruleInfo.alteredAmount = @"50";
+ruleInfo.originalAmount = @"100";
+ruleInfo.operationType = DPRequestTypeValidate;
+~~~
+      
+#####Processing the payments for dynamic pricing
+Only after one of the above services is applied user can proceed with the actual payments.to do that use the following method.
+
+##### Net-Banking
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions NetBankingOption:@"put your bank name here"
+                         issuerCode:@"put your issuer code here"];
+~~~
+
+##### Or Credit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions CreditCardOption:@"put your card number here"
+                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                                cvv:@"put your cvv here"];
+~~~
+
+##### Or Debit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions DebitCardOption:@"put your card number here"
+                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                               cvv:@"put your cvv here"];
+~~~
+
+~~~{.m}
+[paymentLayer smartPay:@"put your total transaction amount here"
+               billURL:@"put your bill generator URL here"
+         paymentOption:paymentOption
+                useMVC:NO
+               useCash:NO
+       useDynamicPrice:YES
+              ruleInfo:ruleInfo
+andParentViewController:self
+     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                         NSError *error) {
+         if (error) {
+             NSLog(@"error %@", [error localizedDescription]);
+         }
+         else {
+             NSLog(@"response %@", paymentReceipt.toDictionary);
+         }
+     }];
+~~~
