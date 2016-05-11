@@ -52,6 +52,7 @@ Following are the steps to implement wallet payments.
 ### Payment Using Prepaid (If the Prepaid balance is sufficient)
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:nil
@@ -74,6 +75,7 @@ andParentViewController:self
 ### Payment Using MVC (Merchant Virtual Currency) (If the MVC balance is sufficient)
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:nil
@@ -125,6 +127,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:paymentOption
@@ -152,6 +155,7 @@ CTSPaymentOptions *bankPayment =
 [CTSPaymentOptions NetBankingOption:@"put your bank name here"
                          issuerCode:@"put your issuer code here"];
 
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:bankPayment
@@ -180,6 +184,7 @@ CTSPaymentOptions *debitCardPayment =
                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
                                cvv:@"put your cvv here"];
 
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:debitCardPayment
@@ -208,6 +213,7 @@ CTSPaymentOptions *creditCardPayment =
                      cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
                                 cvv:@"put your cvv here"];
 
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:creditCardPayment
@@ -238,6 +244,7 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 ## Split Payments using MVC + Prepaid
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:nil
@@ -295,6 +302,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:paymentOption
@@ -354,6 +362,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:paymentOption
@@ -415,6 +424,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:paymentOption
@@ -509,6 +519,7 @@ CTSPaymentOptions *paymentOption =
 ~~~
 
 ~~~{.m}
+// Pay using simplified payment interface
 [paymentLayer smartPay:@"put your total transaction amount here"
                billURL:@"put your bill generator URL here"
          paymentOption:paymentOption
