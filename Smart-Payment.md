@@ -51,10 +51,23 @@ Following are the steps to implement simplified payments interface.
 
 This will return you amount distribution on basis of entered transaction amount & help you to determine further payment option is required or not to complete the split payment.
 
-Suppose: Total Transaction Amount is &#8377; 150,
-Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
+Suppose: Total Transaction Amount is &#8377; 100,
+Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 0
 
-It will return you determinant response & you to have manage further required payment option on the basis "enoughMVCAndCash" bool value & split your amount to proceed further. 
+~~~{.m}
+{
+    "useMVC": "NO",
+    "useCash": "YES",
+    "enoughMVCAndCash": "NO",
+    "mvcAmount": "0.0"
+    "cashAmount": "50.0",
+    "remainingAmount": "50.0",
+    "totalAmount": "100.00",
+}
+~~~
+
+Or Suppose: Total Transaction Amount is &#8377; 100,
+Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 ~~~{.m}
 {
@@ -63,10 +76,12 @@ It will return you determinant response & you to have manage further required pa
     "enoughMVCAndCash": "YES",
     "mvcAmount": "50.0"
     "cashAmount": "50.0",
-    "remainingAmount": "50.0",
-    "totalAmount": "150.00",
+    "remainingAmount": "0.0",
+    "totalAmount": "100.00",
 }
 ~~~
+
+It will return you determinant response & you to have manage further required payment option on the basis "enoughMVCAndCash" bool value & split your amount to proceed further. 
 
 Overall this will useful when your planing to display users consumer profile (saved accounts) & on the basis of this response you can easily manage payment selection to proceed further.
 
