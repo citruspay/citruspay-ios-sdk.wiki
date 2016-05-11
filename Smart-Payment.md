@@ -520,7 +520,7 @@ andParentViewController:self
      }];
 ~~~
 
-###Dynamic Pricing, offer coupons, surcharge.
+###Dynamic Pricing, offer coupons, surcharge
 
 Using dynamic pricing you can apply surcharge or discount or even issue a coupon to the user.
 
