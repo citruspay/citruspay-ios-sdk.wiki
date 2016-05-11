@@ -14,7 +14,78 @@ CTSPaymentOptions *creditCardTokenizedPayment =
 
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
+          paymentOption:creditCardTokenizedPayment
+andParentViewController:self
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
+~~~
+
+### Payment Using Net-Banking
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *bankPayment =
+[CTSPaymentOptions NetBankingOption:@"put your bank name here"
+                         issuerCode:@"put your issuer code here"];
+
+[paymentLayer loadMoney:@"put your total transaction amount here"
+              returnURL:@"put your return URL here"
+          paymentOption:bankPayment
+andParentViewController:self
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
+~~~
+
+### Payment Using Debit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *debitCardPayment =
+[CTSPaymentOptions DebitCardOption:@"put your card number here"
+                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                               cvv:@"put your cvv here"];
+
+[paymentLayer loadMoney:@"put your total transaction amount here"
+              returnURL:@"put your return URL here"
           paymentOption:debitCardPayment
+andParentViewController:self
+      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                          NSError *error) {
+          if (error) {
+              NSLog(@"error %@", [error localizedDescription]);
+          }
+          else {
+              NSLog(@"response %@", paymentReceipt.toDictionary);
+          }
+      }];
+~~~
+
+### Payment Using Credit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *creditCardPayment =
+[CTSPaymentOptions CreditCardOption:@"put your card number here"
+                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
+                                cvv:@"put your cvv here"];
+
+[paymentLayer loadMoney:@"put your total transaction amount here"
+              returnURL:@"put your return URL here"
+          paymentOption:creditCardPayment
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
                           NSError *error) {
