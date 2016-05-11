@@ -45,7 +45,65 @@ The list includes all the saved payment instruments as well as Prepaid and MVC a
 
 You need to present user with the UI to decide to the user using which payment instrument the user wants to make the payment.
 
-Following are the steps to implement wallet payments.
+Following are the steps to implement simplified payments interface.
+
+### Calculate Payment Distribution
+
+This will return you amount distribution on basis of entered transaction amount & help you to determine further payment option is required or not to complete the split payment.
+
+Suppose: Total Transaction Amount is &#8377; 150,
+Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
+
+It will return you determinant response & you to have manage further required payment option on the basis "enoughMVCAndCash" bool value & split your amount to proceed further. 
+{
+    "useMVC": "YES",
+    "useCash": "YES",
+    "enoughMVCAndCash": "YES",
+    "mvcAmount": "50.0"
+    "cashAmount": "50.0",
+    "remainingAmount": "50.0",
+    "totalAmount": "150.00",
+}
+
+Overall this will useful when your planing to display users consumer profile (saved accounts) & on the basis of this response you can easily manage payment selection to proceed further.
+
+~~~{.m}
+[paymentLayer calculatePaymentDistribution:@"set your total transaction amount here"
+                         completionHandler:^(CTSSmartChargeDistribution *amountDistribution,
+                                             NSError *error) {
+                             if (error) {
+                                 NSLog(@"error %@", [error localizedDescription]);
+                             }
+                             else {
+                                 CTSPaymentOptions *debitCardPayment = nil;
+                                 if (!amountDistribution.enoughMVCAndCash) {
+                                     debitCardPayment = [CTSPaymentOptions
+                                                         DebitCardOption:@"4111111111111111"
+                                                         cardExpiryDate:@"01/18"
+                                                         cvv:@"000"];
+                                 }
+                                 // Pay using simplified payment interface
+                                 [paymentLayer smartPay:amountDistribution.totalAmount
+                                                billURL:BillUrl
+                                          paymentOption:debitCardPayment
+                                                 useMVC:amountDistribution.useMVC
+                                                useCash:amountDistribution.useCash
+                                        useDynamicPrice:NO
+                                               ruleInfo:nil
+                                andParentViewController:self
+                                      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                                          NSError *error) {
+                                          if (error) {
+                                              NSLog(@"error %@", [error localizedDescription]);
+                                          }
+                                          else {
+                                              NSLog(@"response %@", paymentReceipt.toDictionary);
+                                          }
+                                          
+                                      }];
+                             }
+                         }];
+~~~
 
 ### Initiate Payment
 
@@ -53,8 +111,8 @@ Following are the steps to implement wallet payments.
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:nil
                 useMVC:NO
                useCash:YES
@@ -76,8 +134,8 @@ andParentViewController:self
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:nil
                 useMVC:YES
                useCash:NO
@@ -105,7 +163,7 @@ Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingTokenized:@"put your saved accounts token here"];
+[CTSPaymentOptions NetBankingTokenized:@"set your saved accounts token here"];
 ~~~
 
 ##### Or Credit Card Tokenized
@@ -113,8 +171,8 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardTokenized:@"put your saved accounts token here"
-                                   cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardTokenized:@"set your saved accounts token here"
+                                   cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card Tokenized
@@ -122,14 +180,14 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardTokenized:@"put your saved accounts token here"
-                                  cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardTokenized:@"set your saved accounts token here"
+                                  cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:paymentOption
                 useMVC:NO
                useCash:NO
@@ -152,12 +210,12 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *bankPayment =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:bankPayment
                 useMVC:NO
                useCash:NO
@@ -180,13 +238,13 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *debitCardPayment =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:@"set your cvv here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:debitCardPayment
                 useMVC:NO
                useCash:NO
@@ -209,13 +267,13 @@ andParentViewController:self
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *creditCardPayment =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:@"set your cvv here"];
 
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:creditCardPayment
                 useMVC:NO
                useCash:NO
@@ -245,8 +303,8 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:nil
                 useMVC:YES
                useCash:YES
@@ -273,8 +331,8 @@ andParentViewController:self
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 ~~~
 
 ##### Or Credit Card
@@ -284,9 +342,9 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card
@@ -296,15 +354,15 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:paymentOption
                 useMVC:YES
                useCash:NO
@@ -333,8 +391,8 @@ andParentViewController:self
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 ~~~
 
 ##### Or Credit Card
@@ -344,9 +402,9 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card
@@ -356,15 +414,15 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:paymentOption
                 useMVC:NO
                useCash:YES
@@ -395,8 +453,8 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 ~~~
 
 ##### Or Credit Card
@@ -406,9 +464,9 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card
@@ -418,15 +476,15 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:paymentOption
                 useMVC:YES
                useCash:YES
@@ -494,8 +552,8 @@ Only after one of the above services is applied user can proceed with the actual
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"put your bank name here"
-                         issuerCode:@"put your issuer code here"];
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
 ~~~
 
 ##### Or Credit Card
@@ -503,9 +561,9 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"put your card number here"
-                     cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                                cvv:@"put your cvv here"];
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:@"set your cvv here"];
 ~~~
 
 ##### Or Debit Card
@@ -513,15 +571,15 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"put your card number here"
-                    cardExpiryDate:@"put your expiry date here" // only mm/yyyy format
-                               cvv:@"put your cvv here"];
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:@"set your cvv here"];
 ~~~
 
 ~~~{.m}
 // Pay using simplified payment interface
-[paymentLayer smartPay:@"put your total transaction amount here"
-               billURL:@"put your bill generator URL here"
+[paymentLayer smartPay:@"set your total transaction amount here"
+               billURL:@"set your bill generator URL here"
          paymentOption:paymentOption
                 useMVC:NO
                useCash:NO
