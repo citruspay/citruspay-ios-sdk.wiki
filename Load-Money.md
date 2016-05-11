@@ -6,15 +6,36 @@ Money can be loaded/added into users Citrus account using following method, this
 
 Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments) Obtain users saved cards / NB and use this method to pay using saved payment instruments, Citrus server returns a token in each of the saved accounts. You only need send this token and CVV (cvv is not saved along with the other card information only in case of card payment) for doing the payment, rest of the information will be fetched by the Citrus server from its database using this token.
 
+##### Net-Banking Tokenized
+
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
-CTSPaymentOptions *creditCardTokenizedPayment =
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions NetBankingTokenized:@"put your saved accounts token here"];
+~~~
+
+##### Or Credit Card Tokenized
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
 [CTSPaymentOptions CreditCardTokenized:@"put your saved accounts token here"
                                    cvv:@"put your cvv here"];
+~~~
 
+##### Or Debit Card Tokenized
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions DebitCardTokenized:@"put your saved accounts token here"
+                                  cvv:@"put your cvv here"];
+~~~
+
+~~~{.m}
 [paymentLayer loadMoney:@"put your total transaction amount here"
               returnURL:@"put your return URL here"
-          paymentOption:creditCardTokenizedPayment
+          paymentOption:paymentOption
 andParentViewController:self
       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
                           NSError *error) {
@@ -27,7 +48,7 @@ andParentViewController:self
       }];
 ~~~
 
-### Payment Using Net-Banking
+### Load Money Using Net-Banking
 
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
@@ -50,7 +71,7 @@ andParentViewController:self
       }];
 ~~~
 
-### Payment Using Debit Card
+### Load Money Using Debit Card
 
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
@@ -74,7 +95,7 @@ andParentViewController:self
       }];
 ~~~
 
-### Payment Using Credit Card
+### Load Money Using Credit Card
 
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
