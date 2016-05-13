@@ -87,7 +87,7 @@ Overall this will useful when your planing to display users consumer profile (sa
 
 ~~~{.m}
 [paymentLayer calculatePaymentDistribution:@"set your total transaction amount here"
-                         completionHandler:^(CTSSmartChargeDistribution *amountDistribution,
+                         completionHandler:^(CTSSimpliChargeDistribution *amountDistribution,
                                              NSError *error) {
                              if (error) {
                                  NSLog(@"error %@", [error localizedDescription]);
