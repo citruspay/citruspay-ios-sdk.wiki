@@ -181,12 +181,11 @@ Saved payment instruments like CC, DC and NB Payments (A.K.A. Tokenized payments
 // Step 1 - Get All the saved instruments.(requestPaymentInformationWithCompletionHandler method of SDK).
 // Step 2 - Display List on the UI.
 // Step 3 - If option selected by user is Netbanking Option, set Netbanking Option to NetBankingTokenized method.
-// Create instance for CTSPaymentOptions Class & set required payment details.
 
-// Parse the selected _savedAccountsArray dictionary to CTSConsumerProfileDetails model object
+// Parse the selected paymentOptionsList dictionary to CTSConsumerProfileDetails model object
 JSONModelError* jsonError;
 CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails alloc]
-                                                     initWithDictionary:[_savedAccountsArray
+                                                     initWithDictionary:[consumerProfile.paymentOptionsList
                                                                          objectAtIndex:selectedRow]
                                                      error:&jsonError];
 
@@ -202,10 +201,10 @@ CTSPaymentOptions *paymentOption =
 // Step 2 - Display List on the UI.
 // Step 3 - If option selected by user is CardOption, call set CVV method and set payment option to CreditCardTokenized method.
 
-// Parse the selected _savedAccountsArray dictionary to CTSConsumerProfileDetails model object
+// Parse the selected paymentOptionsList dictionary to CTSConsumerProfileDetails model object
 JSONModelError* jsonError;
 CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails alloc]
-                                                     initWithDictionary:[_savedAccountsArray
+                                                     initWithDictionary:[consumerProfile.paymentOptionsList
                                                                          objectAtIndex:selectedRow]
                                                      error:&jsonError];
 
@@ -224,10 +223,10 @@ CTSPaymentOptions *paymentOption =
 // Step 2 - Display List on the UI.
 // Step 3 - If option selected by user is CardOption, call set CVV method and set payment option to DebitCardTokenized method.
 
-// Parse the selected _savedAccountsArray dictionary to CTSConsumerProfileDetails model object
+// Parse the selected paymentOptionsList dictionary to CTSConsumerProfileDetails model object
 JSONModelError* jsonError;
 CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails alloc]
-                                                     initWithDictionary:[_savedAccountsArray
+                                                     initWithDictionary:[consumerProfile.paymentOptionsList
                                                                          objectAtIndex:selectedRow]
                                                      error:&jsonError];
 
