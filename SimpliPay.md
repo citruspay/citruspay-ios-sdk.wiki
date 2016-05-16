@@ -1,7 +1,9 @@
 ### SimpliPay
 
-#### Paying through Wallet will enable the user using any of the payment instrument like Prepaid and/or MVC and/or Cards and/or Net-Banking.
+#### Paying through SimpliPay will enable the user using any of the payment instrument like Prepaid and/or MVC and/or Cards and/or Net-Banking.
 The user can choose to pay using just one or a combination of above payment modes.
+
+Before exploring payment feature you should refer specific SDK features consumption on the basis of scope of the user (Full or Limited scope) [refer for more details](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer)
 
 * Get Wallet / Get Payment Info
 
