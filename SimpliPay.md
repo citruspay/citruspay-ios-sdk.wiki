@@ -632,6 +632,8 @@ CTSPaymentOptions *paymentOption =
                                cvv:@"set your cvv here"];
 ~~~
 
+##### Wallet Payment
+
 ~~~{.m}
 // Pay using simplified payment interface
 [paymentLayer simpliPay:@"set your total transaction amount here"
