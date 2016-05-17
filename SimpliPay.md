@@ -44,7 +44,7 @@ CTSPaymentOptions *paymentOption =
                  }];
 ~~~
 
-* Get Wallet / Get Payment Info
+#### Get Wallet / Request Payment Information
 
 Use following code to get the saved payment instruments, a Saved payment instruments also will have a token which looks like this 5115669e6129247a1e7a3599ea58e947, this can be used for payment using this instruments. you won't need to collect the card / NB information except CVV from user again.
 
