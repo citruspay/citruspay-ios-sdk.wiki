@@ -5,6 +5,45 @@ The user can choose to pay using just one or a combination of above payment mode
 
 Before exploring payment feature you should refer specific SDK features consumption on the basis of scope of the user (Full or Limited scope) [refer for more details](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer)
 
+#### Save User Cards
+Once you have successfully Linked the user you can now save cards. 
+There are two types of cards that's can be saved Credit and Debit.
+
+##### Credit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions CreditCardOption:@"set your card number here"
+                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                                cvv:nil];
+~~~
+
+##### Or Debit Card
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions DebitCardOption:@"set your card number here"
+                    cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
+                               cvv:nil];
+~~~
+
+##### Update Payment Information
+
+~~~{.m}
+// Configure your request here.
+[proifleLayer updatePaymentInformation:paymentOption
+                 withCompletionHandler:^(NSError *error) {
+                     if (error) {
+                         NSLog(@"error %@", [error localizedDescription]);
+                     }
+                     else {
+                         NSLog(@"succesfully card saved \n%@",paymentOptions.cardNumber);
+                     }
+                 }];
+~~~
+
 * Get Wallet / Get Payment Info
 
 Use following code to get the saved payment instruments, a Saved payment instruments also will have a token which looks like this 5115669e6129247a1e7a3599ea58e947, this can be used for payment using this instruments. you won't need to collect the card / NB information except CVV from user again.
