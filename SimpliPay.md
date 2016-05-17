@@ -9,7 +9,16 @@ Before exploring payment feature you should refer specific SDK features consumpt
 Once you have successfully Linked the user you can now save cards. 
 There are two types of cards that's can be saved Credit and Debit.
 
-##### Credit Card
+##### Net-Banking
+
+~~~{.m}
+// Create instance for CTSPaymentOptions Class & set required payment details.
+CTSPaymentOptions *paymentOption =
+[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+                         issuerCode:@"set your issuer code here"];
+~~~
+
+##### Or Credit Card
 
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
