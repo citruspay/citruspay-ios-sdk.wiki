@@ -5,8 +5,8 @@ The user can choose to pay using just one or a combination of above payment mode
 
 Before exploring payment feature you should refer specific SDK features consumption on the basis of scope of the user (Full or Limited scope) [refer for more details](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer)
 
-#### Save User Cards
-Once you have successfully Linked the user you can now save cards. 
+#### Update / Store User's Payment Information 
+Once you have successfully Linked the user you can now store cards/net-banking accounts. 
 There are two types of cards that's can be saved Credit and Debit.
 
 ##### Net-Banking
