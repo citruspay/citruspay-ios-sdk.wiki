@@ -71,19 +71,19 @@ CTSPaymentOptions *paymentOption =
 
 ~~~{.m}
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"set your total transaction amount here"
-              returnURL:@"set your return URL here"
-          paymentOption:paymentOption
-andParentViewController:self
-      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                          NSError *error) {
-          if (error) {
-              NSLog(@"error %@", [error localizedDescription]);
-          }
-          else {
-              NSLog(@"response %@", paymentReceipt.toDictionary);
-          }
-      }];
+[paymentLayer requestLoadMoney:@"set your total transaction amount here"
+                     returnURL:@"set your return URL here"
+                 paymentOption:paymentOption
+       andParentViewController:self
+             completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                 NSError *error) {
+                 if (error) {
+                     NSLog(@"error %@", [error localizedDescription]);
+                 }
+                 else {
+                     NSLog(@"response %@", paymentReceipt.toDictionary);
+                 }
+             }];
 ~~~
 
 ### Load Money Using Net-Banking
@@ -95,19 +95,19 @@ CTSPaymentOptions *bankPayment =
                          issuerCode:@"set your issuer code here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"set your total transaction amount here"
-              returnURL:@"set your return URL here"
-          paymentOption:bankPayment
-andParentViewController:self
-      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                          NSError *error) {
-          if (error) {
-              NSLog(@"error %@", [error localizedDescription]);
-          }
-          else {
-              NSLog(@"response %@", paymentReceipt.toDictionary);
-          }
-      }];
+[paymentLayer requestLoadMoney:@"set your total transaction amount here"
+                     returnURL:@"set your return URL here"
+                 paymentOption:bankPayment
+       andParentViewController:self
+             completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                 NSError *error) {
+                 if (error) {
+                     NSLog(@"error %@", [error localizedDescription]);
+                 }
+                 else {
+                     NSLog(@"response %@", paymentReceipt.toDictionary);
+                 }
+             }];
 ~~~
 
 ### Load Money Using Debit Card
@@ -120,19 +120,19 @@ CTSPaymentOptions *debitCardPayment =
                                cvv:@"set your cvv here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"set your total transaction amount here"
-              returnURL:@"set your return URL here"
-          paymentOption:debitCardPayment
-andParentViewController:self
-      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                          NSError *error) {
-          if (error) {
-              NSLog(@"error %@", [error localizedDescription]);
-          }
-          else {
-              NSLog(@"response %@", paymentReceipt.toDictionary);
-          }
-      }];
+[paymentLayer requestLoadMoney:@"set your total transaction amount here"
+                     returnURL:@"set your return URL here"
+                 paymentOption:debitCardPayment
+       andParentViewController:self
+             completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                 NSError *error) {
+                 if (error) {
+                     NSLog(@"error %@", [error localizedDescription]);
+                 }
+                 else {
+                     NSLog(@"response %@", paymentReceipt.toDictionary);
+                 }
+             }];
 ~~~
 
 ### Load Money Using Credit Card
@@ -145,17 +145,17 @@ CTSPaymentOptions *creditCardPayment =
                                 cvv:@"set your cvv here"];
 
 // Load money using simplified payment interface
-[paymentLayer loadMoney:@"set your total transaction amount here"
-              returnURL:@"set your return URL here"
-          paymentOption:creditCardPayment
-andParentViewController:self
-      completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                          NSError *error) {
-          if (error) {
-              NSLog(@"error %@", [error localizedDescription]);
-          }
-          else {
-              NSLog(@"response %@", paymentReceipt.toDictionary);
-          }
-      }];
+[paymentLayer requestLoadMoney:@"set your total transaction amount here"
+                     returnURL:@"set your return URL here"
+                 paymentOption:creditCardPayment
+       andParentViewController:self
+             completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                 NSError *error) {
+                 if (error) {
+                     NSLog(@"error %@", [error localizedDescription]);
+                 }
+                 else {
+                     NSLog(@"response %@", paymentReceipt.toDictionary);
+                 }
+             }];
 ~~~
