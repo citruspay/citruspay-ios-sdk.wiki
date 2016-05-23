@@ -152,22 +152,22 @@ Overall this will useful when your planing to display users consumer profile (sa
                                  }
                                  // Pay using simplified payment interface
                                  [paymentLayer requestSimpliPay:amountDistribution.totalAmount
-                                                 billURL:BillUrl
-                                           paymentOption:debitCardPayment
-                                                  useMVC:amountDistribution.useMVC
-                                                 useCash:amountDistribution.useCash
-                                         useDynamicPrice:NO
-                                                ruleInfo:nil
-                                 andParentViewController:self
-                                       completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                                                           NSError *error) {
-                                           if (error) {
-                                               NSLog(@"error %@", [error localizedDescription]);
-                                           }
-                                           else {
-                                               NSLog(@"response %@", paymentReceipt.toDictionary);
-                                           }
-                                       }];
+                                                        billURL:BillUrl
+                                                  paymentOption:debitCardPayment
+                                                         useMVC:amountDistribution.useMVC
+                                                        useCash:amountDistribution.useCash
+                                                useDynamicPrice:NO
+                                                       ruleInfo:nil
+                                        andParentViewController:self
+                                              completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                                                  NSError *error) {
+                                                  if (error) {
+                                                      NSLog(@"error %@", [error localizedDescription]);
+                                                  }
+                                                  else {
+                                                      NSLog(@"response %@", paymentReceipt.toDictionary);
+                                                  }
+                                              }];
                              }
                          }];
 ~~~
