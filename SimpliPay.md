@@ -14,7 +14,7 @@ There are two types of cards that's can be saved Credit and Debit.
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 ~~~
 
@@ -23,7 +23,7 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:nil];
 ~~~
@@ -33,7 +33,7 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:nil];
 ~~~
@@ -146,7 +146,7 @@ Overall this will useful when your planing to display users consumer profile (sa
                                  CTSPaymentOptions *debitCardPayment = nil;
                                  if (!amountDistribution.enoughMVCAndCash) {
                                      debitCardPayment = [CTSPaymentOptions
-                                                         DebitCardOption:@"4111111111111111"
+                                                         debitCardOption:@"4111111111111111"
                                                          cardExpiryDate:@"01/18"
                                                          cvv:@"000"];
                                  }
@@ -241,7 +241,7 @@ CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails 
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingTokenized:consumerProfileDetails];
+[CTSPaymentOptions netBankingTokenized:consumerProfileDetails];
 ~~~
 
 ##### Or Credit Card Tokenized
@@ -263,7 +263,7 @@ CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails 
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardTokenized:consumerProfileDetails];
+[CTSPaymentOptions creditCardTokenized:consumerProfileDetails];
 ~~~
 
 ##### Or Debit Card Tokenized
@@ -285,7 +285,7 @@ CTSConsumerProfileDetails* consumerProfileDetails = [[CTSConsumerProfileDetails 
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardTokenized:consumerProfileDetails];
+[CTSPaymentOptions debitCardTokenized:consumerProfileDetails];
 ~~~
 
 ~~~{.m}
@@ -314,7 +314,7 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *bankPayment =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 
 // Pay using simplified payment interface
@@ -342,7 +342,7 @@ CTSPaymentOptions *bankPayment =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *debitCardPayment =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:@"set your cvv here"];
 
@@ -371,7 +371,7 @@ CTSPaymentOptions *debitCardPayment =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *creditCardPayment =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:@"set your cvv here"];
 
@@ -435,7 +435,7 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 ~~~
 
@@ -446,7 +446,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:@"set your cvv here"];
 ~~~
@@ -458,7 +458,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:@"set your cvv here"];
 ~~~
@@ -495,7 +495,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 ~~~
 
@@ -506,7 +506,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:@"set your cvv here"];
 ~~~
@@ -518,7 +518,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:@"set your cvv here"];
 ~~~
@@ -557,7 +557,7 @@ Prepaid Balance: &#8377; 50 and MVC Balance: &#8377; 50
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 ~~~
 
@@ -568,7 +568,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:@"set your cvv here"];
 ~~~
@@ -580,7 +580,7 @@ CTSPaymentOptions *paymentOption =
 
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:@"set your cvv here"];
 ~~~
@@ -656,7 +656,7 @@ Only after one of the above services is applied user can proceed with the actual
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions NetBankingOption:@"set your bank name here"
+[CTSPaymentOptions netBankingOption:@"set your bank name here"
                          issuerCode:@"set your issuer code here"];
 ~~~
 
@@ -665,7 +665,7 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions CreditCardOption:@"set your card number here"
+[CTSPaymentOptions creditCardOption:@"set your card number here"
                      cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                 cvv:@"set your cvv here"];
 ~~~
@@ -675,7 +675,7 @@ CTSPaymentOptions *paymentOption =
 ~~~{.m}
 // Create instance for CTSPaymentOptions Class & set required payment details.
 CTSPaymentOptions *paymentOption =
-[CTSPaymentOptions DebitCardOption:@"set your card number here"
+[CTSPaymentOptions debitCardOption:@"set your card number here"
                     cardExpiryDate:@"set your expiry date here" // only mm/yyyy format
                                cvv:@"set your cvv here"];
 ~~~
