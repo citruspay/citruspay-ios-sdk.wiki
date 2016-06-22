@@ -136,40 +136,40 @@ It will return you determinant response & you to have manage further required pa
 Overall this will useful when your planing to display users consumer profile (saved accounts) & on the basis of this response you can easily manage payment selection to proceed further.
 
 ~~~{.m}
-[paymentLayer calculatePaymentDistribution:@"set your total transaction amount here"
-                         completionHandler:^(CTSSimpliChargeDistribution *amountDistribution,
-                                             NSError *error) {
-                             if (error) {
-                                 NSLog(@"error %@", [error localizedDescription]);
-                             }
-                             else {
-                                 CTSPaymentOptions *debitCardPayment = nil;
-                                 if (!amountDistribution.enoughMVCAndCash) {
-                                     debitCardPayment = [CTSPaymentOptions
-                                                         debitCardOption:@"4111111111111111"
-                                                         cardExpiryDate:@"01/18"
-                                                         cvv:@"000"];
-                                 }
-                                 // Pay using simplified payment interface
-                                 [paymentLayer requestSimpliPay:amountDistribution.totalAmount
-                                                        billURL:BillUrl
-                                                  paymentOption:debitCardPayment
-                                                         useMVC:amountDistribution.useMVC
-                                                        useCash:amountDistribution.useCash
-                                                useDynamicPrice:NO
-                                                       ruleInfo:nil
-                                        andParentViewController:self
-                                              completionHandler:^(CTSPaymentReceipt *paymentReceipt,
-                                                                  NSError *error) {
-                                                  if (error) {
-                                                      NSLog(@"error %@", [error localizedDescription]);
-                                                  }
-                                                  else {
-                                                      NSLog(@"response %@", paymentReceipt.toDictionary);
-                                                  }
-                                              }];
-                             }
-                         }];
+[paymentLayer requestCalculatePaymentDistribution:@"set your total transaction amount here"
+                                completionHandler:^(CTSSimpliChargeDistribution *amountDistribution,
+                                                    NSError *error) {
+                                    if (error) {
+                                        NSLog(@"error %@", [error localizedDescription]);
+                                    }
+                                    else {
+                                        CTSPaymentOptions *debitCardPayment = nil;
+                                        if (!amountDistribution.enoughMVCAndCash) {
+                                            debitCardPayment = [CTSPaymentOptions
+                                                                debitCardOption:@"4111111111111111"
+                                                                cardExpiryDate:@"01/18"
+                                                                cvv:@"000"];
+                                        }
+                                        // Pay using simplified payment interface
+                                        [paymentLayer requestSimpliPay:amountDistribution.totalAmount
+                                                               billURL:BillUrl
+                                                         paymentOption:debitCardPayment
+                                                                useMVC:amountDistribution.useMVC
+                                                               useCash:amountDistribution.useCash
+                                                       useDynamicPrice:NO
+                                                              ruleInfo:nil
+                                               andParentViewController:self
+                                                     completionHandler:^(CTSPaymentReceipt *paymentReceipt,
+                                                                         NSError *error) {
+                                                         if (error) {
+                                                             NSLog(@"error %@", [error localizedDescription]);
+                                                         }
+                                                         else {
+                                                             NSLog(@"response %@", paymentReceipt.toDictionary);
+                                                         }
+                                                     }];
+                                    }
+                                }];
 ~~~
 
 ### Initiate Payment
