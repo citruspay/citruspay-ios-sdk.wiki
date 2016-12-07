@@ -86,7 +86,7 @@ Objective-C
 ~~~
 
 ### Get the Card's Schemes & Bank Logo Images
-+ [CitrusGraphics SDK Version 1.0](https://github.com/citruspay/open-ios/wiki/CitrusGraphics)
++ [CitrusGraphics SDK Version 1.0](https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.0))
 
 Following are the specific tasks related to each of the layer 
 
