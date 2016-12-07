@@ -94,14 +94,14 @@ Following are the specific tasks related to each of the layer
 
 #####Doing direct payments
 + [CC, DC, NB Direct Payments](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.3-Standard-Payment)
-+ [Saved CC, DC Payments (A.K.A. Tokenized payments)](https://github.com/citruspay/citruspay-ios-sdk/wiki/Saved-Card-Payments#payment-using-saved-payment-instruments-aka-tokenized-payments)
++ [Saved CC, DC Payments (A.K.A. Tokenized payments)](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.2-Saved-Card-Payments#payment-using-saved-payment-instruments-aka-tokenized-payments)
 
 #####User Management
 
-+ [User Creation/Authentication Flow](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer#citrus-wallet-user-creation)
-+  [See if anyone is logged in](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer#see-if-anyone-is-logged-in)
-+ [Reset User Password](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer#reset-user-password)
-+ [Sign Out](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.--Integrating-CTSAuthLayer#sign-out)
++ [User Creation/Authentication Flow](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer#citrus-wallet-user-creation)
++  [See if anyone is logged in](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer#see-if-anyone-is-logged-in)
++ [Reset User Password](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer#reset-user-password)
++ [Sign Out](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer#sign-out)
 
 #####Card Management
 + [Save User Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/Saved-Card-Payments#update--store-users-payment-information)
