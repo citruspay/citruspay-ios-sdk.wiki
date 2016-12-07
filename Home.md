@@ -93,7 +93,7 @@ Following are the specific tasks related to each of the layer
 #[Important Update for iOS 9](https://github.com/citruspay/citruspay-ios-sdk/wiki/4.-Common-Errors#ios-9-ssl-errors--fix)
 
 #####Doing direct payments
-+ [CC, DC, NB Direct Payments](https://github.com/citruspay/citruspay-ios-sdk/wiki/Standard-Payment)
++ [CC, DC, NB Direct Payments](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.3-Standard-Payment)
 + [Saved CC, DC Payments (A.K.A. Tokenized payments)](https://github.com/citruspay/citruspay-ios-sdk/wiki/Saved-Card-Payments#payment-using-saved-payment-instruments-aka-tokenized-payments)
 
 #####User Management
