@@ -104,27 +104,27 @@ Following are the specific tasks related to each of the layer
 + [Sign Out](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer#sign-out)
 
 #####Card Management
-+ [Save User Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/Saved-Card-Payments#update--store-users-payment-information)
-+ [Get Saved Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/Saved-Card-Payments#get-wallet--request-payment-information)
-+ [Delete Saved Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.--Integrating-CTSProfileLayer#delete-saved-cards)
++ [Save User Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.2-Saved-Card-Payments#update--store-users-payment-information)
++ [Get Saved Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.2-Saved-Card-Payments#get-wallet--request-payment-information)
++ [Delete Saved Cards](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer#delete-saved-cards)
 
 #####Using Citrus Cash a.k.a Prepaid Account
-+ [Get User's Citrus Cash Balance](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.--Integrating-CTSProfileLayer#get-users-prepaid-balance)
-+ [Loading Money into Users Citrus Cash Account](https://github.com/citruspay/citruspay-ios-sdk/wiki/Wallet-Payments#load-money-into-users-citrus-prepaid-account)
-+ [Paying via Citrus Cash account](https://github.com/citruspay/citruspay-ios-sdk/wiki/Wallet-Payments#payment-using-prepaid-citrus-cash-if-the-prepaid-balance-is-sufficient)
-+ [Save Cashout Bank Account](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.--Integrating-CTSProfileLayer#save-cash-out-bank-account)
-+ [Get Saved Cashout Bank Acoount](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.--Integrating-CTSProfileLayer#get-saved-cashout-bank-acoount)
-+ [Initiate Cashout Proccess into users Bank Account from Citrus Cash  account](https://github.com/citruspay/citruspay-ios-sdk/wiki/3.--Integrating-CTSPaymentLayer#initiate-cashout-process-into-users-account-from-citrus-prepaid-account)
-+ [Send Citrus Cash to another Citrus User](https://github.com/citruspay/citruspay-ios-sdk/wiki/3.--Integrating-CTSPaymentLayer#send-money-to-another-citrus-user)
++ [Get User's Citrus Cash Balance](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer#get-users-prepaid-balance)
++ [Loading Money into Users Citrus Cash Account](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.1-Wallet-Payments#load-money-into-users-citrus-prepaid-account)
++ [Paying via Citrus Cash account](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.1-Wallet-Payments#payment-using-prepaid-citrus-cash-if-the-prepaid-balance-is-sufficient)
++ [Save Cashout Bank Account](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer#save-cash-out-bank-account)
++ [Get Saved Cashout Bank Acoount](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer#get-saved-cashout-bank-acoount)
++ [Initiate Cashout Proccess into users Bank Account from Citrus Cash  account](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer#initiate-cashout-process-into-users-account-from-citrus-prepaid-account)
++ [Send Citrus Cash to another Citrus User](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer#send-money-to-another-citrus-user)
 
 #####Dynamic Pricing Offer Coupons and Surcharge
-+ [How to use dynamic pricing ?](https://github.com/citruspay/citruspay-ios-sdk/wiki/Dynamic-Pricing-and-Surcharge)
++ [How to use dynamic pricing ?](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.4-Dynamic-Pricing-and-Surcharge)
 
 #####One Tap Payment
-+ [What is One Tap Payment? ](https://github.com/citruspay/citruspay-ios-sdk/wiki/One-Tap-Payment)
++ [What is One Tap Payment? ](https://github.com/citruspay/citruspay-ios-sdk/wiki/2.5-One-Tap-Payment)
 
 #####Others
-+ [Fetch Available Schemes and Banks for the Merchant and for Load Money in Citrus Cash](https://github.com/citruspay/citruspay-ios-sdk/wiki/3.--Integrating-CTSPaymentLayer#fetch-available-schemes-and-banks-for-the-merchant-and-for-load-money)
++ [Fetch Available Schemes and Banks for the Merchant and for Load Money in Citrus Cash](https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer#fetch-available-schemes-and-banks-for-the-merchant-and-for-load-money)
 
 =====
 ####[Common Integration Issues](https://github.com/citruspay/open-ios/wiki/4.-Common-Errors)
@@ -132,4 +132,4 @@ Following are the specific tasks related to each of the layer
 + [postResponseiOS() error](https://github.com/citruspay/citruspay-ios-sdk/wiki/4.-Common-Errors#postresponseios-error)
 + [iOS 9 SSL Errors](https://github.com/citruspay/citruspay-ios-sdk/wiki/4.-Common-Errors#ios-9-ssl-errors--fix)
 
-#[Important Instructions for the Releasing to Apple](https://github.com/citruspay/citruspay-ios-sdk/wiki/Releasing-to-Apple)
+#[Important Instructions for the Releasing to Apple](https://github.com/citruspay/citruspay-ios-sdk/wiki/6.-Releasing-to-Apple)
