@@ -1,9 +1,7 @@
 ### Getting Started
 ***
-
 * [Integration Guide][Integration Guide]
 * [Common Errors][Common Errors]
-
 [Integration Guide]: https://github.com/citruspay/citruspay-ios-sdk/wiki
 [Common Errors]: https://github.com/citruspay/citruspay-ios-sdk/wiki/4.-Common-Errors
 
