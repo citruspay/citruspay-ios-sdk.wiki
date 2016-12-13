@@ -2,12 +2,12 @@
 ***
 * [Integration Guide][Integration Guide]
 * [Common Errors][Common Errors]
+
 [Integration Guide]: https://github.com/citruspay/citruspay-ios-sdk/wiki
 [Common Errors]: https://github.com/citruspay/citruspay-ios-sdk/wiki/4.-Common-Errors
 
 ### Core SDK Layer
 ***
-
 * [Integrating CTSAuthLayer][Integrating-CTSAuthLayer]
 * [Integrating CTSProfileLayer][Integrating-CTSProfileLayer]
 * [Integrating CTSPaymentLayer][Integrating-CTSPaymentLayer]
@@ -18,7 +18,6 @@
 
 ### Accepted Payments
 ***
-
 * [Wallet Payments][Wallet-Payments]
 * [Saved Card Payments][Saved-Card-Payments]
 * [Standard Payment][Standard-Payment]
@@ -33,7 +32,6 @@
 
 ### Migration Guide
 ***
-
 * [4.1 Migration Guide][4.1-Migration-Guide]
 * [3.1 Migration Guide][3.1-Migration-Guide]
 
@@ -42,7 +40,6 @@
 
 ### Information
 ***
-
 * [ChangeLog][ChangeLog]
 * [Releasing to Apple][Releasing-to-Apple]
 
@@ -51,14 +48,12 @@
 
 ### Getting Started with CitrusGraphics Library
 ***
-
 * [CitrusGraphics Library (Version 1.0)][CitrusGraphics-Library-(Version-1.0)]
 
 [CitrusGraphics-Library-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.0)
 
 ### Communication
 ***
-
 * [Submit an issue][Submit an issue]
 
 [Submit an issue]: https://github.com/citruspay/citruspay-ios-sdk/issues/new
