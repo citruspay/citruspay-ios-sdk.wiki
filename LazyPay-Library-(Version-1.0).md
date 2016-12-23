@@ -174,7 +174,7 @@ Detailed reference documentation is available on the reference page for the `Laz
 
 ### Samples
 
-See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/CitrusPay/Example) for a working implementation of LazyPay.
+See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample/lazypay-sdk) for a working implementation of LazyPay.
 
 Note: make sure to open the project using `LazyPay.xcworkspace` and not `LazyPay.xcodeproj`.
 
