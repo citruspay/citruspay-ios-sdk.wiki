@@ -52,6 +52,12 @@
 
 [CitrusGraphics-Library-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.0)
 
+### Getting Started with LazyPay Library
+***
+* [LazyPay Library (Version 1.0)][LazyPay-Library-(Version-1.0)]
+
+[LazyPay-Library-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0)
+
 ### Communication
 ***
 * [Submit an issue][Submit an issue]
