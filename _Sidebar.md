@@ -8,13 +8,13 @@
 
 ### Core SDK Layer
 ***
-* [Integrating CTSAuthLayer][Integrating-CTSAuthLayer]
-* [Integrating CTSProfileLayer][Integrating-CTSProfileLayer]
-* [Integrating CTSPaymentLayer][Integrating-CTSPaymentLayer]
+* [Integrating AuthLayer][Integrating-AuthLayer]
+* [Integrating ProfileLayer][Integrating-ProfileLayer]
+* [Integrating PaymentLayer][Integrating-PaymentLayer]
 
-[Integrating-CTSAuthLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer
-[Integrating-CTSProfileLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer
-[Integrating-CTSPaymentLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer
+[Integrating-AuthLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer
+[Integrating-ProfileLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer
+[Integrating-PaymentLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer
 
 ### Accepted Payments
 ***
