@@ -9,7 +9,7 @@
 ### Core SDK Layer
 ***
 * [Integrating AuthLayer][Integrating-AuthLayer]
-* [Overriding the SDK’s default Login screen][Overriding-the-SDK’s-default-Login-screen]
+**  [Overriding the SDK’s default Login screen][Overriding-the-SDK’s-default-Login-screen]
 * [Integrating ProfileLayer][Integrating-ProfileLayer]
 * [Integrating PaymentLayer][Integrating-PaymentLayer]
 
