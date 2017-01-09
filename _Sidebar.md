@@ -9,10 +9,12 @@
 ### Core SDK Layer
 ***
 * [Integrating AuthLayer][Integrating-AuthLayer]
+### [Overriding the SDK’s default Login screen][Overriding-the-SDK’s-default-Login-screen]
 * [Integrating ProfileLayer][Integrating-ProfileLayer]
 * [Integrating PaymentLayer][Integrating-PaymentLayer]
 
 [Integrating-AuthLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.1--Integrating-CTSAuthLayer
+[Overriding-the-SDK’s-default-Login-screen]: https://github.com/citruspay/citruspay-ios-sdk/wiki/Overriding-the-SDK%E2%80%99s-default-Login-screen
 [Integrating-ProfileLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.2--Integrating-CTSProfileLayer
 [Integrating-PaymentLayer]: https://github.com/citruspay/citruspay-ios-sdk/wiki/1.3--Integrating-CTSPaymentLayer
 
