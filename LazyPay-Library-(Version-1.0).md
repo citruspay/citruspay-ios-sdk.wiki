@@ -143,7 +143,7 @@ Once you prepared, continue to have a look at the Documentation to see how to us
 ## Documentation
 HTML documentation is hosted on our [CitrusPay Developer Guide](https://developers.citruspay.com/doc/integrations).
 
-Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/open-ios/wiki/LazyPay).
+Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0)).
 
 ## Implementation Readiness
 There are two types of merchants who would be integrating with LazyPay:
