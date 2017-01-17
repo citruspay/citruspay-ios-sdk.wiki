@@ -185,7 +185,7 @@ Objective-C
 
 #### Colors
 
-Top bar color
+##### Top bar color
 
 This Sets the Top Bar Color, See the image below, default is :
 Swift
@@ -198,8 +198,7 @@ Objective-C
 [CitrusPaymentSDK setTopBarColor:UIColorFromRGB(0X3b5998)];
 ~~~
 
-
-Top bar text color
+##### Top bar text color
 
 This Sets the Top Bar text Color, See the image below, default is : 0XFFFFFF
 
@@ -213,8 +212,7 @@ Objective-C
 [CitrusPaymentSDK setTopTitleTextColor:UIColorFromRGB(0Xf7f7f7)];
 ~~~
 
-
-Button Color
+##### Button Color
 
 This Sets the Button Color, See the image below, default is :
 Swift
@@ -227,8 +225,7 @@ Objective-C
 [CitrusPaymentSDK setButtonColor:UIColorFromRGB( 0X3b5998)];
 ~~~
 
-
-Button Text Color
+##### Button Text Color
 
 This Sets the Button Text Color, See the image below, default is : 0XFFFFFF
 Swift
@@ -241,7 +238,8 @@ Objective-C
 [CitrusPaymentSDK setButtonTextColor:UIColorFromRGB(0Xf7f7f7)];
 ~~~
 
-Merchant Display Name, Default is “Payment”
+##### Merchant Display Name, Default is “Payment”
+
 This name is used at two place, one on the top bar and in the merchant virtual currency
 Swift
 ~~~{.m}
@@ -253,13 +251,12 @@ Objective-C
 [PlugNPlay setMerchantDisplayName:@"King Cinema"];
 ~~~
 
-
 ### Configure Plug And Play SDK’s Behaviour (optional)
 
-Payment options 
+#### Payment options 
 All of the payment options,Wallet, Cards, Netbanking, are enabled for the user by default. You can configure to disable any of the payment options .
 
-Disable Cards
+##### Disable Cards
 Swift
 ~~~{.m}
  PlugNPlay.disableCards(true)
@@ -270,7 +267,7 @@ Objective-C
 [PlugNPlay disableCards:YES];
 ~~~
 
-Disable Netbanking
+##### Disable Netbanking
 Swift
 ~~~{.m}
 PlugNPlay.disableNetbanking(true)
@@ -281,7 +278,7 @@ Objective-C
 [PlugNPlay disableNetbanking:YES];
 ~~~
 
-Disable Wallet
+##### Disable Wallet
 Swift
 ~~~{.m}
 PlugNPlay.disableWallet(true)
@@ -291,7 +288,6 @@ Objective-C
 ~~~{.m}
 [PlugNPlay disableWallet:YES];
 ~~~
-
 
 ### Checkout
 Once user is ready to make the payment in your app, you can use following method to launch the Plug and Play UI and accept the payment. after user completes the payment, Plug and Play UI will close down and payment receipt with all the details related to the transaction will be returned back to you in a callback,
