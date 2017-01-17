@@ -184,6 +184,7 @@ Objective-C
 ##### Top bar color
 
 This Sets the Top Bar Color, See the image below, default is :
+
 Swift
 ~~~{.m}
  CitrusPaymentSDK.setTopBarColor(UIColorFromRGB(0X3b5998))
