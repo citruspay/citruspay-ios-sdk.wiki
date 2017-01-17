@@ -179,6 +179,8 @@ Objective-C
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
 
+![](http://paymentsuccess)
+
 #### Colors
 
 ##### Top bar color
