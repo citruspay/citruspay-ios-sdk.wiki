@@ -60,6 +60,12 @@
 
 [LazyPay-Library-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0)
 
+### Getting Started with PlugNPlay Module
+***
+* [PlugNPlay-Module-(Version-1.0)][PlugNPlay-Module-(Version-1.0)]
+
+[PlugNPlay-Module-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-(Version-1.0)
+
 ### Communication
 ***
 * [Submit an issue][Submit an issue]
