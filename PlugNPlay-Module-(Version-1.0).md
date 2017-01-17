@@ -60,7 +60,7 @@ $ git submodule add git://github.com/citruspay/citruspay-ios-sdk.git
 $ git submodule update --init --recursive
 $ open citruspay-ios-sdk
 ~~~
-+ Navigate to "Framework" folder & drag "plug-n-play-sdk" folder into your existing Xcode project
++ Navigate to "Framework" folder & drag "plugnplay-sdk" folder into your existing Xcode project
 + Select the target and Navigate to `Build Phases` tab and expand the `Link Binary With Libraries` section
 + Click the + and `PlugNPlay.framework` appropriate to your target's platform
 + Then navigate to `General` tab and expand the `Embedded Binaries` section
@@ -73,7 +73,7 @@ If you’d like to download and maintain the SDK manually, please follow the ste
 $ git clone --recursive https://github.com/citruspay/citruspay-ios-sdk.git
 $ open citruspay-ios-sdk
 ~~~
-+ Navigate to the Citrus "Framework" folder & drag the "plug-n-play-sdk" folder into your existing Xcode project
++ Navigate to the Citrus "Framework" folder & drag the "plugnplay-sdk" folder into your existing Xcode project
 + In Xcode, go to your app's target settings. Under the `Build Phases` tab, expand the `Link Binary With Libraries` section.
 + Include the following framework:
 - `PlugNPlay.framework`
@@ -132,9 +132,9 @@ to the files in which you want to use this framework.
 Once you prepared, continue to have a look at the Documentation to see how to use PlugNPlay.
 
 ## Documentation
-HTML documentation is hosted on our [CitrusPay Developer Guide](https://developers.citruspay.com/doc/integrations).
+HTML documentation is hosted on our [CitrusPay Developer Guide](https://developers.citruspay.com/documentation/mobile-payments/unified-mobile-sdk/plug-play/).
 
-Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.0)).
+Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-(Version-1.0)).
 
 ## Implementation Readiness
 To Integrate Citrus Plug and Play you need to first fulfill all the prerequisites listed on our [CitrusPay Developer Guide](https://developers.citruspay.com/doc/integrations)
@@ -170,18 +170,14 @@ After completing the payment Citrus Plug and  Play SDK displays a completion scr
 #### Completion Screen
 
 Swift
-
 ~~~{.m}
  PlugNPlay.disableCompletionScreen(true)
 ~~~
-
 
 Objective-C
 ~~~{.m}
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
-
-
 
 #### Colors
 
@@ -371,7 +367,6 @@ PlugNPlay.wallet(user, returnURL: LoadWalletReturnUrlProd, viewController: self,
                     UIUtility.toastMessage(onScreen: error?.localizedDescription)
                 }
             })
-
 ~~~
 
 Objective-C
