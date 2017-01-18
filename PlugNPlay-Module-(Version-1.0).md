@@ -179,7 +179,7 @@ Objective-C
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
 
-![](http://paymentsuccess)
+[[images/completion-screen.png]]
 
 #### Colors
 
@@ -249,6 +249,8 @@ Objective-C
 ~~~{.m}
 [PlugNPlay setMerchantDisplayName:@"King Cinema"];
 ~~~
+
+[[images/merchant-display-name.png]]
 
 ### Configure Plug And Play SDK’s Behaviour (optional)
 
