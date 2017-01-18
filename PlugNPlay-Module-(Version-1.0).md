@@ -179,7 +179,7 @@ Objective-C
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
 
-         [[images/completion-screen.png]]
+[[images/completion-screen.png]]
 
 #### Colors
 
