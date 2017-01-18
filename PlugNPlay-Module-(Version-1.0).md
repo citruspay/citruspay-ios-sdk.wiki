@@ -179,7 +179,7 @@ Objective-C
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
 
-![](http://paymentsuccess)
+[[images/completion-screen.png]]
 
 #### Colors
 
