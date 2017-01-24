@@ -159,7 +159,7 @@ Detailed reference documentation is available on the reference page for the `Plu
 
 ### Samples
 
-See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample/plug-n-play-sdk) for a working implementation of PlugNPlay.
+See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample) for a working implementation of PlugNPlay.
 
 Note: make sure to open the project using `PlugNPlay.xcworkspace` and not `PlugNPlay.xcodeproj`.
 
