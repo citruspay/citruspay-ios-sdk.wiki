@@ -3,7 +3,7 @@
 ## Samples
 See the [Objective-C Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/Objective-CExample) and [Swift Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample) for a working implementation of all API methods.
 
-Note: make sure to open the project using `CitrusPay.xcworkspace` and not `CitrusPay.xcodeproj` for Cocoa-Pod Example. If pod is not working try to install pod from Example directory `pod install` seems we do not check-in Pods file to the repo.
+Note: make sure to open the project using `CitrusPay.xcworkspace` and not `CitrusPay.xcodeproj` for Cocoa-Pod Example. To run the example project, run `pod install` from the Example directory first.
 
 ### Initializing the SDK
 
