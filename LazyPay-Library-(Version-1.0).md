@@ -176,7 +176,7 @@ Detailed reference documentation is available on the reference page for the `Laz
 
 See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample/lazypay-sdk) for a working implementation of LazyPay.
 
-Note: make sure to open the project using `LazyPay.xcworkspace` and not `LazyPay.xcodeproj`.
+Note: make sure to open the project using `LazyPay.xcworkspace` and not `LazyPay.xcodeproj`. If pod is not working try to install pod from Example directory `pod install` seems we do not check-in Pods file to the repo.
 
 ### See if anyone is logged in
 To check if user is already logged into the SDK.
