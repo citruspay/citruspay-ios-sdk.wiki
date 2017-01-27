@@ -161,7 +161,7 @@ Detailed reference documentation is available on the reference page for the `Plu
 
 See the [Example app](https://github.com/citruspay/citruspay-ios-sdk/tree/master/SwiftExample) for a working implementation of PlugNPlay.
 
-Note: make sure to open the project using `PlugNPlay.xcworkspace` and not `PlugNPlay.xcodeproj`.
+Note: make sure to open the project using `PlugNPlay.xcworkspace` and not `PlugNPlay.xcodeproj`. If pod is not working try to install pod from Example directory `pod install` seems we do not check-in Pods file to the repo.
 
 ### Configure Plug And Play SDK’s Look & Feel (optional)
 
