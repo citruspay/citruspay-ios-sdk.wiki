@@ -50,9 +50,9 @@
 
 ### Getting Started with CitrusGraphics Library
 ***
-* [CitrusGraphics Library (Version 1.1)][CitrusGraphics-Library-(Version-1.1)]
+* [CitrusGraphics Library (Version 1.1.1)][CitrusGraphics-Library-(Version-1.1.1)]
 
-[CitrusGraphics-Library-(Version-1.1)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.1)
+[CitrusGraphics-Library-(Version-1.1.1)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/7.-CitrusGraphics-Library-(Version-1.1.1)
 
 ### Getting Started with LazyPay Library
 ***
