@@ -1,4 +1,4 @@
-### PlugNPlay Module (Version 1.0)
+### PlugNPlay Module (Version 1.0.1)
 
 Citrus Plug and Play Module offers an easy use and integrate library that provides a set of ready to use, drop in User Screens to accept payments within your iOS apps. The Plug And Play Module provide a complete end to end payment experience with the features offered by the Citrus SDK without having to worry about designing the checkout screen, bank assets, understanding and dealing with complexity required to handle different payments methods.
 
@@ -37,7 +37,7 @@ use_frameworks!
 target 'MyApp' do
 # your other pod
 # ...
-pod 'PlugNPlay', '~> 1.0'
+pod 'PlugNPlay', '~> 1.0.1'
 end
 ~~~
 
