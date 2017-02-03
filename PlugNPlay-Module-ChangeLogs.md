@@ -5,7 +5,7 @@
 ##### Fix
 + Minor Bug fixes and improvements
 
-## [1.0](https://github.com/citruspay/citruspay-ios-sdk/releases/tag/plug-n-play.1.0) (10-01-2017)
+## [1.0](https://github.com/citruspay/citruspay-ios-sdk/releases/tag/plug-n-play.1.0) (18-01-2017)
 
 ##### Add (First Release)
 + Native iOS integration
