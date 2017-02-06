@@ -1,4 +1,4 @@
-### LazyPay Library (Version 1.0)
+### LazyPay Library (Version 1.0.1)
 
 The LazyPay is a payment offering by Citrus Payments that enables customers to make easy payments for small and medium value online purchases. This gives the customers the ability to transact faster and also gives a higher payment success rate for merchants. LazyPay enables various merchants across a range of sectors to provide its customers a superior payment experience and helps them monetize the existing customer base with higher revenue mix.
 
@@ -46,7 +46,7 @@ use_frameworks!
 target 'MyApp' do
 # your other pod
 # ...
-pod 'LazyPay', '~> 1.0'
+pod 'LazyPay', '~> 1.0.1'
 end
 ~~~
 
@@ -143,7 +143,7 @@ Once you prepared, continue to have a look at the Documentation to see how to us
 ## Documentation
 HTML documentation is hosted on our [CitrusPay Developer Guide](https://developers.citruspay.com/doc/integrations).
 
-Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0)).
+Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0.1)).
 
 ## Implementation Readiness
 There are two types of merchants who would be integrating with LazyPay:
