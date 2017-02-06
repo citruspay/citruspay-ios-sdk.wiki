@@ -56,9 +56,11 @@
 
 ### Getting Started with LazyPay Library
 ***
-* [LazyPay Library (Version 1.0)][LazyPay-Library-(Version-1.0)]
+* [Integration Guide (v1.0.1)][LazyPay-Library-(Version-1.0.1)]
+* [ChangeLogs][PlugNPlay-Module-ChangeLogs]
 
-[LazyPay-Library-(Version-1.0)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0)
+[LazyPay-Library-(Version-1.0.1)]: https://github.com/citruspay/citruspay-ios-sdk/wiki/LazyPay-Library-(Version-1.0.1)
+[PlugNPlay-Module-ChangeLogs]: https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-ChangeLogs
 
 ### Getting Started with PlugNPlay Module
 ***
