@@ -2,7 +2,7 @@
 
 By default, the SDK displays it’s own login screen., This login screen can can be overridden to display a customized login screen.
 
-[[images/default-login-screen]]
+[[images/default-login-screen.png]]
 
 Swift
 ~~~{.m}
