@@ -2,6 +2,8 @@
 
 By default, the SDK displays it’s own login screen., This login screen can can be overridden to display a customized login screen.
 
+[[images/otp-loginscreen]] [[images/otp-entered-loginscreen]] [[images/resend-otp-loginscreen]] [[images/password-loginscreen]]
+
 Swift
 ~~~{.m}
 let userDetails = CTSUser()
