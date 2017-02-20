@@ -167,6 +167,8 @@ Note: make sure to open the project using `PlugNPlay.xcworkspace` and not `PlugN
 
 After completing the payment Citrus Plug and  Play SDK displays a completion screen,which looks like following. once user taps on Continue Shopping button, user will be redirected your app. You can disable this behaviour, once you disable it, Citrus Plug and Play SDK will redirect the user to your app directly after the payments.
 
+[[images/pnp-merchant-configure.png]]
+
 #### Completion Screen
 
 Swift
@@ -286,8 +288,13 @@ Objective-C
 [PlugNPlay disableWallet:YES];
 ~~~
 
-### Checkout
+## Checkout
+
+### Payments
+
 Once user is ready to make the payment in your app, you can use following method to launch the Plug and Play UI and accept the payment. after user completes the payment, Plug and Play UI will close down and payment receipt with all the details related to the transaction will be returned back to you in a callback,
+
+[[images/pnp-payment-flow.png]]
 
 Swift
 ~~~{.m}
@@ -352,9 +359,9 @@ user.lastName = @"Wankhede";//optional
 ### Wallet Payments
 For the user to fetch all the wallet information from your app, you can use  the following method to launch the Plug and Play UI for Wallet Flow
 
-[[images/wallet-flow-1.png]]
+[[images/pnp-wallet-flow-1.png]]
 
-[[images/wallet-flow-2.png]]
+[[images/pnp-wallet-flow-2.png]]
 
 Swift
 ~~~{.m}
