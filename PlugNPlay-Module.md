@@ -179,8 +179,6 @@ Objective-C
 [PlugNPlay disableCompletionScreen:YES];
 ~~~
 
-[[images/completion-screen.png]]
-
 #### Colors
 
 ##### Top bar color
@@ -249,8 +247,6 @@ Objective-C
 ~~~{.m}
 [PlugNPlay setMerchantDisplayName:@"King Cinema"];
 ~~~
-
-[[images/merchant-display-name.png]]
 
 ### Configure Plug And Play SDK’s Behaviour (optional)
 
@@ -355,6 +351,10 @@ user.lastName = @"Wankhede";//optional
 
 ### Wallet Payments
 For the user to fetch all the wallet information from your app, you can use  the following method to launch the Plug and Play UI for Wallet Flow
+
+[[images/wallet-flow-1.png]]
+
+[[images/wallet-flow-2.png]]
 
 Swift
 ~~~{.m}
