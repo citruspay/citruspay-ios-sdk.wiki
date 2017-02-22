@@ -300,7 +300,7 @@ Swift
 ~~~{.m}
 // This objects needs your bill url and the amount that needs to be paid by the user
 let paymentInfo : PlugAndPlayPayment = PlugAndPlayPayment()
-paymentInfo.billUrlOrCTSBillObject = "set your bill Url here"
+paymentInfo.billUrlOrCTSBillObject = "set your bill Url or CTSBill object here"
 paymentInfo.payAmount = "100" // set your transaction amount
 
 // This is user’s information
@@ -330,33 +330,34 @@ PlugNPlay.presentPaymentsViewController(paymentInfo,
 
 Objective-C
 ~~~{.m}
-// Input:
 // This objects needs your bill url and the amount that needs to be paid by the user
 PlugAndPlayPayment *paymentInfo = [[PlugAndPlayPayment alloc] init];
-paymentInfo.billUrl = @"set your bill Url here";
-paymentInfo.payAmount = @"100";
-    
+paymentInfo.billUrlOrCTSBillObject = @"set your bill Url or CTSBill object here";
+paymentInfo.payAmount = @"100"; // set your transaction amount
+
 // This is user’s information
 CTSUser* user = [[CTSUser alloc] init];
-user.mobile = @"<mobile number>";
-user.email = @"testuser@mail.com";
-user.firstName = @"firstName";//optional
-user.lastName = @"lastName";//optional
+user.mobile = @"<mobile number>"; // set user's mobile number
+user.email = @"testuser@mail.com"; // set user's email
+user.firstName = @"firstName"; // optional
+user.lastName = @"lastName"; // optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the payment flow
-[PlugNPlay pay:paymentInfo forUser:user viewController:self completion:^(CTSPaymentReceipt *paymentReceipt, NSError *error) {
-        if (error) {
-           // handle error
-        }
-        else {
-            if ([paymentReceipt isSuccess]) {
-               //check if payment was succesful
-            }
-            else {
-               // handle payment failure
-            }
-        }
-    }];
+[PlugNPlay presentPaymentsViewController:paymentInfo
+                                 forUser:user
+                          viewController:self
+                              completion:^(CTSPaymentReceipt *paymentReceipt, NSError *error) {
+                                  if (error != nil) {
+                                      [UIUtility toastMessageOnScreen:[error localizedDescription]];
+                                  } else {
+                                      if ([paymentReceipt isSuccess]) {
+                                          [UIUtility toastMessageOnScreen:@"Payment successful"];
+                                      }
+                                      else {
+                                          [UIUtility toastMessageOnScreen:[NSString stringWithFormat:@"Failed,  %@",[paymentReceipt transactionStatus]]];
+                                      }
+                                  }
+                              }];
 ~~~
 
 ### Wallet Payments
@@ -380,7 +381,7 @@ customParams = ["USERDATA2":"MOB_RC|44343" as AnyObject,
                 "USERDATA3":"MOB_RC|4111XXXXXXXX1111" as AnyObject]
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the wallet flow
-// LoadWalletReturnUrlSB is the return URL which user needs to provided while making call to wallet flow.
+// LoadWalletReturnUrl is the return URL which user needs to provided while making call to wallet flow.
 PlugNPlay.presentWalletViewController(user,
                                       returnURL: "set your load wallet return Url here",
                                       customParams: customParams,
@@ -397,20 +398,28 @@ PlugNPlay.presentWalletViewController(user,
 
 Objective-C
 ~~~{.m}
-// Input:    
 // This is user’s information
 CTSUser* user = [[CTSUser alloc] init];
-user.mobile = @"<mobile number>";
-user.email = @"testuser@mail.com";
-user.firstName = @"firstName";//optional
-user.lastName = @"lastName";//optional
+user.mobile = @"<mobile number>"; // set user's mobile number
+user.email = @"testuser@mail.com"; // set user's email
+user.firstName = @"firstName"; // optional
+user.lastName = @"lastName"; // optional
+
+NSDictionary *customParams =
+[NSDictionary dictionaryWithObjectsAndKeys:@"0019",@"MerchantName",@"998",@"PaymentId",nil];
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the wallet flow
-// LoadWalletReturnUrlSB is the return URL which user needs to provided while making call to wallet flow.
-[PlugNPlay wallet:user returnURL:LoadWalletReturnUrlSB 
-viewController:self completion:^(NSError *validationError) {
-            if (validationError) {
-                [UIUtility toastMessageOnScreen:[validationError localizedDescription]];
-            }
-        }];
+// LoadWalletReturnUrl is the return URL which user needs to provided while making call to wallet flow.
+[PlugNPlay presentWalletViewController:user
+                             returnURL:@"set your load wallet return Url here"
+                          customParams:customParams
+                        viewController:self
+                            completion:^(NSError *error) {
+                                if (error != nil) {
+                                    [UIUtility toastMessageOnScreen:[validationError localizedDescription]];
+                                }
+                                else {
+                                    [UIUtility toastMessageOnScreen:@"Payment successful"];
+                                }
+                            }];
 ~~~
