@@ -65,9 +65,11 @@
 ### Getting Started with PlugNPlay Module
 ***
 * [Integration Guide (v1.0.1)][PlugNPlay-Module]
+* [1.1 Migration Guide][PlugNPlay-Module-Migration-Guide]
 * [ChangeLogs][PlugNPlay-Module-ChangeLogs]
 
 [PlugNPlay-Module]: https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module
+[PlugNPlay-Module-Migration-Guide]: https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-Migration-Guide
 [PlugNPlay-Module-ChangeLogs]: https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-ChangeLogs
 
 ### Communication
