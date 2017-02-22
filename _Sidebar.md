@@ -64,7 +64,7 @@
 
 ### Getting Started with PlugNPlay Module
 ***
-* [Integration Guide (v1.0.1)][PlugNPlay-Module]
+* [Integration Guide (v1.1.0)][PlugNPlay-Module]
 * [1.1 Migration Guide][PlugNPlay-Module-Migration-Guide]
 * [ChangeLogs][PlugNPlay-Module-ChangeLogs]
 
