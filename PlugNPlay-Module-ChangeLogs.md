@@ -1,5 +1,11 @@
 ## PlugNPlay Module ChangeLogs : 
 
+## [1.1.0](https://github.com/citruspay/citruspay-ios-sdk/releases/tag/plug-n-play.1.1.0) (22-02-2017)
+
+##### Add
++ Custom params support
++ Payments & Wallet enhancements
+
 ## [1.0.1](https://github.com/citruspay/citruspay-ios-sdk/releases/tag/plug-n-play.1.0.1) (02-02-2017)
 
 ##### Fix
