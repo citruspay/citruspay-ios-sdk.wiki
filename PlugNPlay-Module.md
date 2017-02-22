@@ -1,4 +1,4 @@
-### PlugNPlay Module (Version 1.0.1)
+### PlugNPlay Module (Version 1.1.0)
 
 Citrus Plug and Play Module offers an easy use and integrate library that provides a set of ready to use, drop in User Screens to accept payments within your iOS apps. The Plug And Play Module provide a complete end to end payment experience with the features offered by the Citrus SDK without having to worry about designing the checkout screen, bank assets, understanding and dealing with complexity required to handle different payments methods.
 
@@ -37,7 +37,7 @@ use_frameworks!
 target 'MyApp' do
 # your other pod
 # ...
-pod 'PlugNPlay', '~> 1.0.1'
+pod 'PlugNPlay', '~> 1.1.0'
 end
 ~~~
 
@@ -134,7 +134,7 @@ Once you prepared, continue to have a look at the Documentation to see how to us
 ## Documentation
 HTML documentation is hosted on our [CitrusPay Developer Guide](https://developers.citruspay.com/documentation/mobile-payments/unified-mobile-sdk/plug-play/).
 
-Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-(Version-1.0)).
+Git Wiki documentation is available on the [Git Wiki Documentation](https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module).
 
 ## Implementation Readiness
 To Integrate Citrus Plug and Play you need to first fulfill all the prerequisites listed on our [CitrusPay Developer Guide](https://developers.citruspay.com/doc/integrations)
@@ -300,15 +300,15 @@ Swift
 ~~~{.m}
 // This objects needs your bill url and the amount that needs to be paid by the user
 let paymentInfo : PlugAndPlayPayment = PlugAndPlayPayment()
-paymentInfo.billUrl = BillUrl
-paymentInfo.payAmount = "100" ;
+paymentInfo.billUrl = "set your bill Url here"
+paymentInfo.payAmount = "100"
     
 // This is user’s information
 let user : CTSUser = CTSUser()
-user.mobile = "9700000000";
-user.email = "bob@dylan.com";
-user.firstName = "Yadnesh";//optional
-user.lastName = @"Wankhede";//optional
+user.mobile = "<mobile number>"
+user.email = "testuser@mail.com"
+user.firstName = "firstName";//optional
+user.lastName = @"lastName";//optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the payment flow
 PlugNPlay.pay(paymentInfo, for: user, viewController: self) { (paymentReceipt, error) in
@@ -330,15 +330,15 @@ Objective-C
 // Input:
 // This objects needs your bill url and the amount that needs to be paid by the user
 PlugAndPlayPayment *paymentInfo = [[PlugAndPlayPayment alloc] init];
-paymentInfo.billUrl = BillUrl;
-paymentInfo.payAmount = @"100" ;
+paymentInfo.billUrl = @"set your bill Url here";
+paymentInfo.payAmount = @"100";
     
 // This is user’s information
 CTSUser* user = [[CTSUser alloc] init];
-user.mobile = @"9700000000";
-user.email = @"bob@dylan.com";
-user.firstName = @"Yadnesh";//optional
-user.lastName = @"Wankhede";//optional
+user.mobile = @"<mobile number>";
+user.email = @"testuser@mail.com";
+user.firstName = @"firstName";//optional
+user.lastName = @"lastName";//optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the payment flow
 [PlugNPlay pay:paymentInfo forUser:user viewController:self completion:^(CTSPaymentReceipt *paymentReceipt, NSError *error) {
@@ -367,10 +367,10 @@ Swift
 ~~~{.m}
 //This is user’s information
 let user : CTSUser = CTSUser()
-user.mobile = "9700000000";
-user.email = "bob@dylan.com";
-user.firstName = "Yadnesh";//optional
-user.lastName = @"Wankhede";//optio
+user.mobile = "<mobile number>"
+user.email = "testuser@mail.com"
+user.firstName = "firstName" //optional
+user.lastName = @"lastName" //optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the wallet flow
 // LoadWalletReturnUrlSB is the return URL which user needs to provided while making call to wallet flow.
@@ -386,10 +386,10 @@ Objective-C
 // Input:    
 // This is user’s information
 CTSUser* user = [[CTSUser alloc] init];
-user.mobile = @"9700000000";
-user.email = @"bob@dylan.com";
-user.firstName = @"Yadnesh";//optional
-user.lastName = @"Wankhede";//optional
+user.mobile = @"<mobile number>";
+user.email = @"testuser@mail.com";
+user.firstName = @"firstName";//optional
+user.lastName = @"lastName";//optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the wallet flow
 // LoadWalletReturnUrlSB is the return URL which user needs to provided while making call to wallet flow.
