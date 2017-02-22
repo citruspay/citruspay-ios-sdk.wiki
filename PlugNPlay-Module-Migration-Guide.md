@@ -5,7 +5,7 @@ PlugNPlay Module v1.1.0 contains some breaking changes if you want to upgrade fr
 You can find more detail and some sample code in this guide, to help you transiting your code from 1.0.x to 1.1.0
 
 ### Breaking changes:
-* We have modified payment & wallet method name. [please see here for more details](https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module-(Version-1.0.1)#checkout).
+* We have modified payment & wallet method name. [please see here for more details](https://github.com/citruspay/citruspay-ios-sdk/wiki/PlugNPlay-Module#checkout).
 
 ### Migration changes:
 None
