@@ -300,29 +300,32 @@ Swift
 ~~~{.m}
 // This objects needs your bill url and the amount that needs to be paid by the user
 let paymentInfo : PlugAndPlayPayment = PlugAndPlayPayment()
-paymentInfo.billUrl = "set your bill Url here"
-paymentInfo.payAmount = "100"
-    
+paymentInfo.billUrlOrCTSBillObject = "set your bill Url here"
+paymentInfo.payAmount = "100" // set your transaction amount
+
 // This is user’s information
 let user : CTSUser = CTSUser()
-user.mobile = "<mobile number>"
-user.email = "testuser@mail.com"
-user.firstName = "firstName";//optional
-user.lastName = @"lastName";//optional
+user.mobile = "<mobile number>" // set user's mobile number
+user.email = "testuser@mail.com" // set user's email
+user.firstName = "firstName" // optional
+user.lastName = "lastName" // optional
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the payment flow
-PlugNPlay.pay(paymentInfo, for: user, viewController: self) { (paymentReceipt, error) in
-            if ((error) != nil) {
-                UIUtility.toastMessage(onScreen: error?.localizedDescription)
-            } else {
-                
-                if(paymentReceipt?.isSuccess())! {
-                    UIUtility.toastMessage(onScreen: "payment successful")
-                } else {
-                    UIUtility.toastMessage(onScreen: NSString(format: "Failed, %@",(paymentReceipt?.transactionStatus())!) as String!)
-                }
-            }
+PlugNPlay.presentPaymentsViewController(paymentInfo,
+                                        for: user,
+                                        viewController: self)
+{ (paymentReceipt, error) in
+    if ((error) != nil) {
+        UIUtility.toastMessage(onScreen: error?.localizedDescription)
+    } else {
+        if(paymentReceipt?.isSuccess())! {
+            UIUtility.toastMessage(onScreen: "payment successful")
+        } else {
+            UIUtility.toastMessage(onScreen: NSString(format: "Failed, %@",(paymentReceipt?.transactionStatus())!) as String!)
+            
         }
+    }
+}
 ~~~
 
 Objective-C
@@ -365,20 +368,31 @@ For the user to fetch all the wallet information from your app, you can use  the
 
 Swift
 ~~~{.m}
-//This is user’s information
+// This is user’s information
 let user : CTSUser = CTSUser()
-user.mobile = "<mobile number>"
-user.email = "testuser@mail.com"
-user.firstName = "firstName" //optional
-user.lastName = @"lastName" //optional
+user.mobile = "<mobile number>" // set user's mobile number
+user.email = "testuser@mail.com" // set user's email
+user.firstName = "firstName" // optional
+user.lastName = "lastName" // optional
+
+var customParams: [String : AnyObject] = [:]
+customParams = ["USERDATA2":"MOB_RC|44343" as AnyObject,
+                "USERDATA3":"MOB_RC|4111XXXXXXXX1111" as AnyObject]
 
 // Finally make a call to Citrus Plug and Play SDK to launch the UI and start the wallet flow
 // LoadWalletReturnUrlSB is the return URL which user needs to provided while making call to wallet flow.
-PlugNPlay.wallet(user, returnURL: LoadWalletReturnUrlProd, viewController: self, completion: { (error) in
-                if((error) != nil){
-                    UIUtility.toastMessage(onScreen: error?.localizedDescription)
-                }
-            })
+PlugNPlay.presentWalletViewController(user,
+                                      returnURL: "set your load wallet return Url here",
+                                      customParams: customParams,
+                                      viewController: self)
+{ (error) in
+    if((error) != nil){
+        UIUtility.toastMessage(onScreen: error?.localizedDescription)
+    }
+    else {
+        UIUtility.toastMessage(onScreen: "payment successful")
+    }
+}
 ~~~
 
 Objective-C
