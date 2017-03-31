@@ -1,4 +1,4 @@
-### CitrusGraphics Library (Version 1.1.1)
+### CitrusGraphics Library (Version 1.1.2)
 The CitrusGraphics library is a lightweight, pure-Swift library for on-demand downloading and caching checkout assets from the Citrus Cloud.
 
 ### SDK Modularization with Dynamic Assets
@@ -8,7 +8,7 @@ The SDK is logically belongs to UI layers or interfacing to UI
 + CitrusGraphics - support Card / Bank / Citrus branding Assets for merchant app.
 
 ### Features
-+ Swift 3.0.2 support
++ Swift Version 3.1 Support with Xcode 8.3
 + Asynchronous image downloading and caching
 + Prefetching images and showing them from cache later when necessary
 + Extensions for UIImageView to directly set an image from a URL
