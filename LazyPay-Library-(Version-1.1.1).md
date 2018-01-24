@@ -112,15 +112,6 @@ $ open citruspay-ios-sdk
 + Then navigate to `General` tab and expand the `Embedded Binaries` section
 + Click the + and `CitrusGraphics.framework` appropriate to your target's platform
 
-##### Kingfisher
-+ Navigate to "Dependency" folder & drag the `Kingfisher.xcodeproj` from sub-folder into your Xcode project (i.e using direct project dependency)
-+ Select the target and Navigate to `Build Phases` tab and expand the `Link Binary With Libraries` section
-+ Click the + and `Kingfisher.framework` appropriate to your target's platform
-+ Then navigate to `General` tab and expand the `Embedded Binaries` section
-+ Click the + and `Kingfisher.framework` appropriate to your target's platform
-
-+ Link your app to SystemConfiguration.framework
-+ Done!
 
 #### Next
 
