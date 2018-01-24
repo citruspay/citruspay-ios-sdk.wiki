@@ -1,4 +1,4 @@
-### LazyPay Library (Version 1.0.1)
+### LazyPay Library (Version 1.1.1)
 
 The LazyPay is a payment offering by Citrus Payments that enables customers to make easy payments for small and medium value online purchases. This gives the customers the ability to transact faster and also gives a higher payment success rate for merchants. LazyPay enables various merchants across a range of sectors to provide its customers a superior payment experience and helps them monetize the existing customer base with higher revenue mix.
 
@@ -46,7 +46,7 @@ use_frameworks!
 target 'MyApp' do
 # your other pod
 # ...
-pod 'LazyPay', '~> 1.0.1'
+pod 'LazyPay', '~> 1.1.1'
 end
 ~~~
 
